@@ -1,0 +1,12 @@
+# Summary
+This wiki contains all the information describing the Piezo system and how to set up, develop and maintain it.
+
+Navigate around this wiki using the sidebar on the right-hand side of the screen.
+
+## Updating this wiki
+
+To update this wiki, clone the repository locally as you would any GitHub repository.
+
+Markdown files can be edited using a standard text editor, or one that supports Markdown preview (such as [Atom](https://atom.io/) with the [Markdown Preview package](https://atom.io/packages/markdown-preview)).
+
+Images should be edited using [draw.io](https://www.draw.io/), either in the browser or (preferably) using the freely downloadable standalone tool for your operating system.
