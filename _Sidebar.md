@@ -1,6 +1,6 @@
 - [Home](Home)
 - [Harbor Docker registry](Harbor)
-  - [Quick-start guide (Development)](Harbor/QuickStartDevelopment)
+  - [Quick-start guide (Development)](Harbor/QuickStartDevelopment.md)
   - [Quick-start guide (Production)](Harbor/QuickStartProduction)
   - [Setting up certificates](Harbor/SetupCertificates)
   - [Setting up database](Harbor/SetupDatabase)
