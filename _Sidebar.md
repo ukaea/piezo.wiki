@@ -1,6 +1,5 @@
 - [Home](Home)
 - [Harbor Docker registry](Harbor)
-- [Web App](WebApp/WebApp)
   - [Quick-start guide (Development)](Harbor/QuickStartDevelopment)
   - [Quick-start guide (Production)](Harbor/QuickStartProduction)
   - [Setting up certificates](Harbor/SetupCertificates)
@@ -8,4 +7,5 @@
   - [Setting up registry storage](Harbor/SetupRegistryStorage)
   - [Setting up secrets](Harbor/SetupSecrets)
   - [Troubleshooting](Harbor/Troubleshooting)
+- [Web App](WebApp)
   - [Architecture](WebApp/Architecture)
