@@ -4,13 +4,13 @@
 
 Once you have chosen a DNS for this service, change the value of `hostname` in `alc-harbor/production-deployment.yml` to this DNS (it is currently `harbor.ccfe.ac.uk` as an example).
 
-[Add the SSL certificates](SetupCertificates)
+[Add the SSL certificates](HarborSetupCertificates)
 
-[Configure the Harbor database](SetupDatabase)
+[Configure the Harbor database](HarborSetupDatabase)
 
-[Configure the registry storage](SetupRegistryStorage)
+[Configure the registry storage](HarborSetupRegistryStorage)
 
-[Setup the secrets file](SetupSecrets)
+[Setup the secrets file](HarborSetupSecrets)
 
 ## Deployment
 
@@ -22,7 +22,7 @@ In a console, navigate to the `alc-harbor` directory and run the command `ansibl
 
 After deployment, you should be able to login to the service with the username `admin` and with the password given as `harbor_admin_password` in the secrets file (see above, in **Before deployment**).
 
-If you cannot login, and are confident that you have entered the password correctly, then it is likely that Harbor has not actually installed correctly. See the [Troubleshooting](Troubleshooting) page for advice.
+If you cannot login, and are confident that you have entered the password correctly, then it is likely that Harbor has not actually installed correctly. See the [Troubleshooting](HarborTroubleshooting) page for advice.
 
 ## Pushing/Pulling images
 

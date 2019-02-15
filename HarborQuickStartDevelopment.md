@@ -4,9 +4,9 @@ Note that you must have Vagrant and VirtualBox installed.
 
 ## Before deployment
 
-[Configure the registry storage](SetupRegistryStorage)
+[Configure the registry storage](HarborSetupRegistryStorage)
 
-[Setup the secrets file](SetupSecrets)
+[Setup the secrets file](HarborSetupSecrets)
 
 ## Deployment
 
@@ -21,7 +21,7 @@ Once this has finished, you should be able to navigate to `172.28.128.170/harbor
 
 After deployment, you will be able to login to the service with the username `admin` and with the password given as `harbor_admin_password` in the secrets file (see above, in **Before deployment**).
 
-If you cannot login, and are confident that you have entered the password correctly, then it is likely that Harbor has not actually installed correctly. See the [Troubleshooting](Troubleshooting) page for advice.
+If you cannot login, and are confident that you have entered the password correctly, then it is likely that Harbor has not actually installed correctly. See the [Troubleshooting](HarborTroubleshooting) page for advice.
 
 ## Pushing/Pulling images
 
@@ -32,7 +32,7 @@ sudo mv ~/daemon.json /etc/docker/
 sudo systemctl restart docker
 ```
 
-If this is being done on the same machine that Harbor is installed on, then the Docker restart will have knocked out the Harbor service. Reboot Harbor by following the instructions in the [Troubleshooting guide](Troubleshooting).
+If this is being done on the same machine that Harbor is installed on, then the Docker restart will have knocked out the Harbor service. Reboot Harbor by following the instructions in the [Troubleshooting guide](HarborTroubleshooting).
 
 When interacting with the Docker registry through the command line, be careful to specify the correct port. For example:
 ```
