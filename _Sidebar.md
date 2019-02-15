@@ -9,4 +9,4 @@
   - [Setting up secrets](HarborSetupSecrets)
   - [Troubleshooting](HarborTroubleshooting)
 - [Web App](WebApp)
-  - [Architecture](WebApp/Architecture)
+  - [Architecture](WebAppArchitecture)
