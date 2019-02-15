@@ -3,6 +3,11 @@ This wiki contains all the information describing the Piezo system and how to se
 
 Navigate around this wiki using the sidebar on the right-hand side of the screen.
 
+Key sections
+* [Definitions](Definitions): a glossary of terms used throughout this wiki
+* [Harbor](Harbor): how to install and use the Docker Registry management web app
+* [Piezo Web App](WebApp): development, deployment and use of the gateway web app to Piezo
+
 ## Updating this wiki
 
 To update this wiki, clone the repository locally as you would any GitHub repository.
