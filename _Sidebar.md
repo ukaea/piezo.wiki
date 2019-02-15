@@ -1,4 +1,5 @@
 - [Home](Home)
+- [Definitions](Definitions)
 - [Harbor Docker registry](Harbor)
   - [Quick-start guide (Development)](HarborQuickStartDevelopment)
   - [Quick-start guide (Production)](HarborQuickStartProduction)
