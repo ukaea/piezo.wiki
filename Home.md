@@ -4,9 +4,13 @@ This wiki contains all the information describing the Piezo system and how to se
 Navigate around this wiki using the sidebar on the right-hand side of the screen.
 
 Key sections
+* [Architecture Overview](ArchitectureOverview): high-level overview of the piezo system
 * [Definitions](Definitions): a glossary of terms used throughout this wiki
 * [Harbor](Harbor): how to install and use the Docker Registry management web app
-* [Piezo Web App](WebApp): development, deployment and use of the gateway web app to Piezo
+* [Ingress](Ingress): controlling external access to the Web App and system Monitoring
+* [Monitoring](Monitoring): tools for monitoring Piezo system performance
+* [Spark](Spark):
+* [Web App](WebApp): development, deployment and use of the gateway web app to Piezo
 
 ## Updating this wiki
 

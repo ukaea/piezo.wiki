@@ -2,13 +2,13 @@
 
 ## Context
 
-![Web App context](images/WebAppArchitecture-Context.png)
+![Web App context](images/Architecture-Context.png)
 
 The purpose of the Pizeo web app is to allow users to submit Spark jobs on the Kubernetes cluster running on IRIS hardware. Any code and input data required for this job to run must already have been uploaded to ECHO, and the job outputs (logs and data) are written to ECHO rather than returned directly to the user. An instance of the Harbor web app must also be deployed (presumably also on IRIS) to provide access to the Spark Operator Docker image; it is sensible for the Harbor storage to be located on ECHO.
 
 ## Containers
 
-![Web App containers](images/WebAppArchitecture-Container.png)
+![Web App containers](images/Architecture-WebAppContainer.png)
 
 ### Ingress controller
 
@@ -29,7 +29,7 @@ The logging and monitoring service will be responsible for proving a generic log
 
 ### Services
 
-![Web App service components](images/WebAppArchitecture-ServiceComponents.png)
+![Web App service components](images/Architecture-WebAppServiceComponents.png)
 
 #### Spark Job Service
 
