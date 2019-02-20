@@ -8,7 +8,7 @@ Key sections
 * [Definitions](Definitions): a glossary of terms used throughout this wiki
 * [Harbor](Harbor): how to install and use the Docker Registry management web app
 * [Ingress](Ingress): controlling external access to the Web App and system Monitoring
-* [Monitoring](Monitoring): tools for monitoring Piezo system performance
+* [Monitoring](Monitoring): tools for monitoring Kubernetes cluster performance
 * [Spark](Spark):
 * [Web App](WebApp): development, deployment and use of the gateway web app to Piezo
 
