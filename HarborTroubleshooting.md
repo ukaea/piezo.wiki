@@ -25,3 +25,9 @@ SSH into the machine and run the following commands:
 cd /usr/local/harbor/
 sudo docker-compose restart
 ```
+
+If restarting Harbor does not solve the problem, then a re-install may be necessary. This should not affect the data stored in databases, etc, but it is still worth doing a backup beforehand.
+```
+cd /usr/local/harbor/
+bash install.sh
+```
