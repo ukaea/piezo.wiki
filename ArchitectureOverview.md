@@ -3,7 +3,8 @@
 ![Web App context](images/Architecture-Context.png)
 
 Piezo is designed to operate on two underlying systems:
-* A high-performance compute cluster running a Kubernetes cluster. This is referred to as IRIS in this wiki, and testing has taken place against one running an OpenStack instance.
+* A high-performance compute cluster. This is referred to as IRIS in this wiki, and testing has taken place against one running an OpenStack instance.
+  - A Kubernetes running on IRIS administers most, but not all, of the containers running on IRIS.
 * A storage platform with an S3 interface. This is referred to as ECHO in this wiki, and testing has taken place against one running a Ceph cluster.
 
 The user is responsible for uploading the code and input data required to run the job to ECHO. The [DITTO system](https://github.com/ukaea/ditto) is one option for achieving this.
