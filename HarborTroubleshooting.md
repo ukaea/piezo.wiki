@@ -31,3 +31,14 @@ If restarting Harbor does not solve the problem, then a re-install may be necess
 cd /usr/local/harbor/
 bash install.sh
 ```
+
+## Error when installing Harbor
+
+The latest versions of docker and containered currently have a conflict causing the following error to occur when installing harbor:
+```
+...OCI runtime create failed: container_linux.go:344: starting container process caused \"process_linux.go:297: getting the final child\\'s pid from pipe caused \\\\\"read init-p: connection reset by peer\\\\\"\": unknown'\n\nERROR: for log  Cannot start service log: b'OCI runtime create failed: container_linux.go:344: starting container process caused \"process_linux.go:297: getting the final child\\'s pid from pipe caused \\\\\"read init-p: connection reset by peer\\\\\"\": unknown'\nEncountered errors while bringing up the project...
+```
+This can be resolved by running:
+```
+sudo yum downgrade -y containerd.io-1.2.2-3.el7
+```
