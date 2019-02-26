@@ -15,3 +15,4 @@
 - [Web App](WebApp)
   - [Architecture](WebAppArchitecture)
   - [Deployment guide](WebAppDeployment)
+  - [User guide](WebAppUserGuide)
