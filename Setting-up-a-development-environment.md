@@ -76,4 +76,6 @@ The Minio server has a browser view at `172.28.128.10:9000`. The IP address is s
 
 The code is then mounted in the VM at `/vagrant`
 
+On the master node you can add a [spark operator](https://github.com/ukaea/piezo/wiki/Spark), [monitoring services](https://github.com/ukaea/piezo/wiki/Monitoring) and a [harbor registry](https://github.com/ukaea/piezo/wiki/Harbor) by following the instructions on the relevant wiki pages.
+
 To stop the machine run `vagrant halt`, to destroy the machine `vagrant destroy`.
