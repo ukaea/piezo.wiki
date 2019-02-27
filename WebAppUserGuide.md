@@ -2,7 +2,7 @@
 
 ## Requests
 
-**The port used to connect to Piezo is determined when the [ingress](https://github.com/ukaea/piezo/wiki/Ingress) controller is installed. Therefore the port may be different but for the purpose of the docs we will use 31924. We will also assume the web app is running in a pod on the openstack k8s cluster and thus use the ip address of the master node: `host-172-16-113-146.nubes.stfc.ac.uk`. When running the the app from a local machine you would use `localhost` instead**
+**The port used to connect to Piezo is determined when the [ingress](https://github.com/ukaea/piezo/wiki/Ingress) controller is installed. Therefore the port may be different but for the purpose of the docs we will use 31924. We will also assume the web app is running in a pod on the openstack k8s cluster and thus use the IP address of the master node: `host-172-16-113-146.nubes.stfc.ac.uk`. When running the the app from a local machine you would use `localhost` instead**
 
 ### Check web app status
 
@@ -10,8 +10,33 @@ To check the status of the web app send a GET request to the heartbeat handler. 
 
 ### Submit a job
 
-Use the `submitjob` handler to
+Use POST requests to the `submitjob` handler (`http://host-172-16-113-146.nubes.stfc.ac.uk:31924/piezo/submitjob`) to run spark jobs through Piezo. The body of the request is used to define the spark application. The body is formatted in JSON and takes the following arguments.
+
+#### Required arguments
+Required arguments must be provided by the user and an error will be returned if any are missing.
+
+* "name": Your name for the spark application you are running
+* "path_to_main_app_file": The path to the location of your main spark application file
+* "language": The language which your spark application is written in. Must be either "Python" or "Scala". If using "Python" then you are also required to provide the argument "python_version" which must be either "2" or "3". If using "Scala" you must define "main_class" which is the path to the main class in your spark application.
+
+#### Optional arguments
+The following arguments are optional. If unspecified then their default value will be used. Note errors will be returned if the values for the arguments are outside of the allowed range.
+
+|Argument|Description|Minimum|Maximum|Default|
+|---|---|---|---|---|
+|"driver_cores"|The number of cores requested by the spark driver pod (must be multiple of 0.1)|"0.1"|"1"|"0.1"|
+|"driver_core_limit"|The maximum number of core the driver pod can use (must be multiple of 0.1)|"0.2"|"1.2"|"0.2"|
+|"driver_memory"|The memory available to the spark driver pod (megabytes)|"512m"|"2048m"|"512m"|
+|"executors"|The number of executors to be used by the spark job|"1"|"10"|"1"|
+|"executor_cores"|The number of cores requested by each of the spark executor pods (must be multiple of 1)|"1"|"4"|"1"|
+|"executor_memory"|The memory available to each of the spark executor pods (megabytes)|"512m"|"4096m"|"512m"|
+
+Note supplying additional arguments to those specified above will return an error as they can't be processed by the spark operator.
 
 ### Get logs for a job
 
+Use GET requests to the `getlogs` handler (`http://host-172-16-113-146.nubes.stfc.ac.uk:31924/piezo/getlogs`) to get logs from spark jobs run through Piezo. The body of the request is used to specify the spark application. The body is formatted in JSON and takes the following argument.
+
 ### Delete a job
+
+Use DELETE requests to the `deletejob` handler (`http://host-172-16-113-146.nubes.stfc.ac.uk:31924/piezo/deletejob`) to delete a spark jobs run through Piezo. The body of the request is used to specify the spark application. The body is formatted in JSON and takes the following argument.
