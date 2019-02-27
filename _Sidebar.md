@@ -11,6 +11,7 @@
   - [Troubleshooting](HarborTroubleshooting)
 - [Ingress](Ingress)
 - [Monitoring](Monitoring)
+- [Setting up a development environment](Setting-up-a-development-environment)
 - [Spark](Spark)
 - [Testing strategy](TestingStrategy)
 - [Web App](WebApp)
