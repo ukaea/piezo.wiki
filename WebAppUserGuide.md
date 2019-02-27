@@ -15,9 +15,13 @@ Use POST requests to the `submitjob` handler (`http://host-172-16-113-146.nubes.
 #### Required arguments
 Required arguments must be provided by the user and an error will be returned if any are missing.
 
-* "name": Your name for the spark application you are running
-* "path_to_main_app_file": The path to the location of your main spark application file
-* "language": The language which your spark application is written in. Must be either "Python" or "Scala". If using "Python" then you are also required to provide the argument "python_version" which must be either "2" or "3". If using "Scala" you must define "main_class" which is the path to the main class in your spark application.
+|Argument|Description|
+|---|---|
+|"name"|Your name for the spark application you are running|
+|"path_to_main_app_file"|The path to the location of your main spark application file|
+|"language"|The language which your spark application is written in. Must be either "Python" or "Scala"|
+|"python_version"|The version of python your spark application is run in. **Note invalid argument if language is not Python**|
+|"main_class"|The path to the main class for your Scala spark application **Note invalid argument if language is not Scala**| 
 
 #### Optional arguments
 The following arguments are optional. If unspecified then their default value will be used. Note errors will be returned if the values for the arguments are outside of the allowed range.
