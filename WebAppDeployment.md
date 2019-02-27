@@ -51,14 +51,20 @@ If the app fails to launch it is possible that it is conflicting with a port tha
 
 ## Deploying on openstack kubernetes cluster
 
+To deploy Piezo in a pod on a kubernetes cluster first follow the [instructions to set up your development environment](https://github.com/ukaea/piezo/wiki/Setting-up-a-development-environment) to set up a local kubernetes cluster with docker. This is not strictly needed but you do need a machine with the entire repository on it with access to docker.
+
 #### Set up Harbor
 To deploy the web app first containerise the code into a docker container that is pull-able from the STFC VPN. It is suggested to use the instance of [harbor running on openstack](https://github.com/ukaea/piezo/wiki/Harbor). To use this, you will first need to create a account and remember your credentials.
 
 #### Containerise Piezo
-To containerise the web first login to harbor using your credentials. At the same level as PiezoWebApp you will find a Dockerfile which packages the web app for you. Build this docker image and push it to harbor by navigating to `piezo_web_app` and run  `./package_piezo.sh`. This builds the docker image tags it and pushes it to harbor.
+
+
+To containerise the web first login to harbor using your credentials. 
+
+Navigate to `/vagrant` and run `./package_piezo.sh` This packages the web app for you by build it into a docker image and pushing it to harbor. 
 
 #### Deploy Piezo
-The final process is to deploy the web app on the openstack cluster. If there is an old version of the web app running on the cluster then first tear it down by running `kubectl delete deployment piezo_web_app`. Now deploy piezo by running `kubectl apply -f deploy_piezo.yaml`.
+From outside your VMs or after changing the `Kubectl` config to point to the cluster where you want to launch piezo, deploy the web app by running `kubectl apply -f deploy_piezo.yaml`. This will deploy piezo into a pod on the cluster and configure ingress rules so that it is possible to communicate with it from outside the cluster. Note this assumes an ingress controller has already been set up on the kubernetes cluster. See [here](https://github.com/ukaea/piezo/wiki/Ingress) for instruction of how to set this up. 
 
 #### Ensure Piezo is running
 To check the web app is running send a get request to `http://host-172-16-113-146.nubes.stfc.ac.uk:31924/piezo/` which should return `{"status": "success", "data": {"running": "true"}}`
