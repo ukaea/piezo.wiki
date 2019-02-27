@@ -12,6 +12,7 @@
 - [Ingress](Ingress)
 - [Monitoring](Monitoring)
 - [Spark](Spark)
+  - [Development notes](SparkDevNotes)
 - [Testing strategy](TestingStrategy)
 - [Web App](WebApp)
   - [Architecture](WebAppArchitecture)
