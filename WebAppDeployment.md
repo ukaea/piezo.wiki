@@ -1,19 +1,48 @@
 # Web App Deployment Guide
 
+## Configuration
+
+Before deploying Piezo you must have a `configuration.ini` file within `piezo_web_app/PiezoWebApp/`. You will already find here a file called `example_configuration.ini` that can be renamed and configured. 
+
+**Never commit your configuration file to GitHub**
+ 
+### Logging
+
+Options for the `LoggingLevel` are:
+
+* CRITICAL
+* ERROR
+* WARNING
+* INFO
+* DEBUG
+
+Upper-case is required.
+
+See [here](https://docs.python.org/3/library/logging.html#logging-levels) for more information.
+
+### Run environment
+
+Options for `RunEnvironment` are:
+
+* SYSTEM
+* K8S
+
+Upper-case is required 
+
+Use `SYSTEM` for running on your local system and `K8S` for deploying into a pod on a kubernetes cluster
+
+### K8s cluster config file
+
+The `K8sClusterConfigFile` value should point to the location of a kubectl configuration file for the kubernetes cluster where you want to run spark jobs. When using `RunEnvironment = K8S` the cluster configuration is picked up directly from the cluster where it is deployed and thus this value does not need to be set.
+
 ## Deploying locally for development
 
 #### Get the configuration
-Deploying the web app locally will run a version of Piezo on your local machine which can communicate with a kubernetes cluster to run spark jobs. The first step in deployment is to ensure you have a copy of the config file for the kubernetes cluster saved locally.
+Deploying the web app locally will run a version of Piezo on your local machine which can communicate with a kubernetes cluster to run spark jobs. The first step in deployment is to ensure you have a copy of the config file for the kubernetes cluster saved locally and that the `K8sClusterConfigFile` value in the configuration file points to this config file.
 
-#### Configure web app to run locally
-Using this configuration you need to refactor the script `run_piezo.py` by setting the line `config = kubernetes.config.load_incluster_config()` to `config = kubernetes.config.load_kube_config(config_file=r"Path\to\config\file")`
-
-You also need to ensure that the file specified as the log location exists on your local machine or set this to a location that does.  
-
-Finally ensure this file is at the level `piezo_web_app/run_piezo.py` to ensure all modules are found correctly.
 
 #### Launch Piezo
-Once configured launch the web app from a terminal by navigating to `piezo_web_app` then running `python run_piezo.py`.
+Once configured launch the web app from PyCharm by navigating to `run_piezo` and clicking the green 'go' arrow next to `if __name__ == "__main__":`
 
 ##### Check Piezo is running
 To check the web app is running send a get request to `localhost:8888/piezo/` which should return `{"status": "success", "data": {"running": "true"}}`
