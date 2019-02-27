@@ -19,3 +19,26 @@ Note: you must also upgrade `setuptools` to it's latest version by finding it in
 2. select *Tools > Python Integrated Tools* in the left-hand pane. Set the *Package requirements file* to be `requirements.txt` (in the `piezo_web_app` directory). Set the *Default test runner* to be `pytest`.
 
 Open `piezo_web_app/requirements.txt`. A warning box should appear near the top of the window informing you that a packages requirements are not satisfied, and prompting you to install them. Follow the link to install them all, and wait until they have installed (progress bar is near the bottom of the window).
+
+## Configuration file
+In order to execute the app, a `configuration.ini` file is required in `piezo_web_app/PiezoWebApp/`. An example template (`example_configuration.ini`) is supplied which can be copied and edited to contain appropriate values. Once updated, remember to save the file as `configuration.ini`.
+
+
+```
+[Logging]
+LogFolderLocation = /Path/to/suitable/log/folder/location
+LoggingLevel = INFO
+
+[Application]
+ApplicationPort = 8888
+RunEnvironment = SYSTEM
+K8sClusterConfigFile = /Path/to/config/for/k8s/to/run/jobs/on
+```
+
+## Running the web API
+
+### In the IDE
+Open `piezo_web_app/PiezoWebApp/run_piezo.py` and click on the green triangle to the left of the line
+```
+if __name__ == "__main__":
+```
