@@ -35,10 +35,45 @@ RunEnvironment = SYSTEM
 K8sClusterConfigFile = /Path/to/config/for/k8s/to/run/jobs/on
 ```
 
-## Running the web API
+## Running the web APP
 
 ### In the IDE
 Open `piezo_web_app/PiezoWebApp/run_piezo.py` and click on the green triangle to the left of the line
 ```
 if __name__ == "__main__":
 ```
+
+## Setting up a kubernetes cluster and VM to use docker on
+
+### Locally
+
+The development machine runs inside a vagrant virtual machine. For this you will need to install the following software:
+* [VirtualBox](https://www.virtualbox.org/wiki/Downloads)
+* [Vagrant](https://www.vagrantup.com/)
+
+
+To start the machine navigate to the root of the repo and run
+```
+vagrant up
+```
+
+This will spin up and configure a 3 node kubernetes cluster running centos 7. The nodes are called `master-k8s` (the kubernetes master node), `node1-k8s` and `node2-k8s` (2 kubernetes worker nodes). All nodes should be joined and it will provide you with a working kubernetes cluster.
+
+> Note the first time it runs it will provision the machines using Ansible, if you need to update the configuration of the machines then you can run `vagrant provision` at a later time as well.
+
+Generally you will only need to log into the master machine which you can do by running
+
+```
+vagrant ssh
+```
+
+The vagrant file also launches a mini server on the master node that can be used as s3 storage during development.
+ 
+The Minio server should boot up when the VM is first created, but may need restarting on subsequent boots of the VM.
+Check the status of the Minio server with `systemctl status minio`: if it is down then the message returned will include `Active: failed`. To restart it, use the command `sudo systemctl start minio`.
+
+The Minio server has a browser view at `172.28.128.10:9000`. The IP address is set in the [Vagrantfile](https://github.com/ukaea/piezo/blob/master/Vagrantfile) and the port is the Minio default.
+
+The code is then mounted in the VM at `/vagrant`
+
+To stop the machine run `vagrant halt`, to destroy the machine `vagrant destroy`.
