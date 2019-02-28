@@ -15,6 +15,7 @@
 - [Spark](Spark)
   - [Development notes](SparkDevNotes)
 - [Testing strategy](TestingStrategy)
+  - [System tests](SystemTests)
 - [Web App](WebApp)
   - [Architecture](WebAppArchitecture)
   - [Decision record](WebAppDecisionRecord)
