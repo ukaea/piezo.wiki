@@ -54,7 +54,7 @@ If the app fails to launch it is possible that it is conflicting with a port tha
 To deploy Piezo in a pod on a kubernetes cluster first follow the [instructions to set up your development environment](https://github.com/ukaea/piezo/wiki/Setting-up-a-development-environment) to set up a local kubernetes cluster with docker. This is not strictly needed but you do need a machine with the entire repository on it with access to docker.
 
 #### Set up Harbor
-To deploy the web app first containerise the code into a docker container that is pull-able from the STFC VPN. It is suggested to use the instance of [harbor running on openstack](https://github.com/ukaea/piezo/wiki/Harbor). To use this, you will first need to create a account and remember your credentials.
+To deploy the web app first containerise the code into a docker container that is pull-able from the STFC VPN. It is suggested to use the instance of [harbor running on openstack](https://github.com/ukaea/piezo/wiki/Harbor). To use this, you will first need to create a account and remember your credentials and ensure that your instance of harbor has a repository called piezo-resources.
 
 #### Containerise Piezo
 
