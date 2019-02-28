@@ -1,4 +1,4 @@
-# Piezo Architecture
+# Piezo Web App Architecture
 
 ## Context
 
