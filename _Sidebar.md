@@ -1,5 +1,6 @@
 - [Home](Home)
 - [ArchitectureOverview](ArchitectureOverview)
+- [Connecting to S3](Connecting-to-S3-storage)
 - [Definitions](Definitions)
 - [Harbor Docker registry](Harbor)
   - [Quick-start guide (Development)](HarborQuickStartDevelopment)
