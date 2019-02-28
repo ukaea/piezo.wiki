@@ -17,5 +17,6 @@
 - [Testing strategy](TestingStrategy)
 - [Web App](WebApp)
   - [Architecture](WebAppArchitecture)
+  - [Decision record](WebAppDecisionRecord)
   - [Deployment guide](WebAppDeployment)
   - [User guide](WebAppUserGuide)
