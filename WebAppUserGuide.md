@@ -43,14 +43,14 @@ Note supplying additional arguments to those specified above will return an erro
 
 Use a Get request to the `jobstatus` handler (`http://host-172-16-113-146.nubes.stfc.ac.uk:31924/piezo/jobstatus`) to get the status of a spark job run through Piezo. The body of the request is used to specify the spark application. The body is formatted in JSON and takes the following argument:
 
-* `spark_job` - The name of the spark application you are checking
+* `job_name` - The name of the spark application you are checking
 * `namespace` - The namespace where the spark application is running (this is always default)
 
 ### Get logs for a job
 
 Use GET requests to the `getlogs` handler (`http://host-172-16-113-146.nubes.stfc.ac.uk:31924/piezo/getlogs`) to get logs from spark jobs run through Piezo. The body of the request is used to specify the spark application. The body is formatted in JSON and takes the following argument:
 
-* `driver_name` - The name of the spark application you are checking
+* `job_name` - The name of the spark application you are checking
 * `namespace` - The namespace where the spark application is running (this is always default)
 
 ### Delete a job
