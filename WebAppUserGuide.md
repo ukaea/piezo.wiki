@@ -2,7 +2,7 @@
 
 ## Requests
 
-**The port used to connect to Piezo is determined when the [ingress](https://github.com/ukaea/piezo/wiki/Ingress) controller is installed. Therefore the port may be different but for the purpose of the docs we will use 31924. We will also assume the web app is running in a pod on the openstack k8s cluster and thus use the IP address of the master node: `host-172-16-113-146.nubes.stfc.ac.uk`. When running the the app from a local machine you would use `localhost` instead**
+**The port used to connect to Piezo is determined when the [ingress](https://github.com/ukaea/piezo/wiki/Ingress) controller is installed. Therefore the port may be different but for the purpose of the docs we will use 31924. We will also assume the web app is running in a pod on the openstack k8s cluster and thus use the IP address of the master node: `host-172-16-113-146.nubes.stfc.ac.uk`. When running the app from a local machine you would use `localhost` instead**
 
 ### Check web app status
 
