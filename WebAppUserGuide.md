@@ -12,6 +12,8 @@ To check the status of the web app send a GET request to the heartbeat handler. 
 
 Use POST requests to the `submitjob` handler (`http://host-172-16-113-146.nubes.stfc.ac.uk:31924/piezo/submitjob`) to run spark jobs through Piezo. The body of the request is used to define the spark application. The body is formatted in JSON and takes the following arguments.
 
+**Note all arguments must be passed in as strings**
+
 #### Required arguments
 Required arguments must be provided by the user and an error will be returned if any are missing.
 
