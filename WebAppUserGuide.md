@@ -20,7 +20,7 @@ Required arguments must be provided by the user and an error will be returned if
 |"name"|Your name for the spark application you are running|
 |"path_to_main_app_file"|The path to the location of your main spark application file|
 |"language"|The language which your spark application is written in. Must be either "Python" or "Scala"|
-|"python_version"|The version of python your spark application is run in. **Note invalid argument if language is not Python**|
+|"python_version"|The version of python your spark application is run in. Must be either '2' or '3'. **Note invalid argument if language is not Python**|
 |"main_class"|The path to the main class for your Scala spark application **Note invalid argument if language is not Scala**| 
 
 #### Optional arguments
