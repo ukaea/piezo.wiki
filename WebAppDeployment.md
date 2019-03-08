@@ -58,10 +58,7 @@ To deploy the web app first containerise the code into a docker container that i
 
 #### Containerise Piezo
 
-
-To containerise the web first login to harbor using your credentials. 
-
-Navigate to `/vagrant` and run `./package_piezo.sh` This packages the web app for you by build it into a docker image and pushing it to harbor. 
+On a machine with the entire piezo repo and access to harbor, log into harbor using your credentials and then navigate to `/vagrant` and run `./package_piezo.sh` This packages the web app for you by build it into a docker image and pushing it to harbor. 
 
 #### Deploy Piezo
 From outside your VMs or after changing the `Kubectl` config to point to the cluster where you want to launch piezo, deploy the web app by running `kubectl apply -f deploy_piezo.yaml`. This will deploy piezo into a pod on the cluster and configure ingress rules so that it is possible to communicate with it from outside the cluster. Note this assumes an ingress controller has already been set up on the kubernetes cluster. See [here](https://github.com/ukaea/piezo/wiki/Ingress) for instruction of how to set this up. 
