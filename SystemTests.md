@@ -69,10 +69,8 @@ The files created by Robot are useful for debugging and can be used as evidence 
 
 Before/after running system tests delete all Spark jobs running on the Kubernetes cluster:
 ```
-.\src\kubectl.exe delete sparkapplications --all
+.\src\kubectl.exe delete sparkapplications -l userLabel=systemTest
 ```
-
-Note that this will destroy all jobs running, not just those created by the system test script. There is a [task to allow labelling of jobs](https://github.com/ukaea/piezo/issues/52), which would solve this issue (`kubectl delete` can take a label argument).
 
 ## Developing system tests
 
