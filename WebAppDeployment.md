@@ -88,7 +88,7 @@ Note that problems with the Harbor instance may cause this step to fail: see [Ha
 
 
 #### Deploy Piezo
-From outside your VMs or after changing the `Kubectl` config to point to the cluster where you want to launch piezo, deploy the web app by running `kubectl apply -f deploy_piezo.yaml`. This will deploy piezo into a pod on the cluster and configure ingress rules so that it is possible to communicate with it from outside the cluster. Note this assumes an ingress controller has already been set up on the kubernetes cluster. See [here](https://github.com/ukaea/piezo/wiki/Ingress) for instruction of how to set this up. 
+From outside your VMs or after changing the `Kubectl` config to point to the cluster where you want to launch piezo, deploy the web app by running `kubectl apply -f deploy_piezo.yaml`. This will deploy piezo into a pod on the cluster and configure ingress rules so that it is possible to communicate with it from outside the cluster. Note this assumes an ingress controller has already been set up on the kubernetes cluster. See [here](https://github.com/ukaea/piezo/wiki/Ingress) for instruction of how to set this up. **If an instance of the piezo web app is already running you must first delete the current deployment by running `kubectl delete deployment piezo-web-app` before running the deployment script.**
 
 #### Ensure Piezo is running
 To check the web app is running send a get request to `http://host-172-16-113-146.nubes.stfc.ac.uk:31924/piezo/` which should return `{"status": "success", "data": {"running": "true"}}`
