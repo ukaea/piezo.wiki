@@ -27,7 +27,9 @@ Open `piezo_web_app/requirements.txt`. A warning box should appear near the top 
 
 **If you already have access to a kubernetes cluster to run your spark jobs on then skip this step.**
 
-Running Piezo web app locally will require setting up a local kubernetes cluster to run your spark jobs on. To set this up follow the instructions [here](https://github.com/ukaea/piezo/wiki/SeetingUpAKubernetesCluster). **Note you will need to follow the link to the instructions to set up a local [harbor registry](https://github.com/ukaea/piezo/wiki/HarborQuickStartDevelopment) too**
+Running Piezo web app locally will require setting up a local kubernetes cluster to run your spark jobs on. To set this up follow the instructions [here](https://github.com/ukaea/piezo/wiki/SettingUpAKubernetesCluster). 
+
+**Note you will need to follow the link to the instructions to set up a local [harbor registry](https://github.com/ukaea/piezo/wiki/HarborQuickStartDevelopment) too**
 
 The vagrant file used to lauch the K8s cluster also launches a minio server on the master node that can be used as s3 storage during development.
 
