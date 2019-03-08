@@ -27,7 +27,7 @@ Open `piezo_web_app/requirements.txt`. A warning box should appear near the top 
 
 **If you already have access to a kubernetes cluster to run your spark jobs on then skip this step.**
 
-Running Piezo web app locally will require setting up a local kubernetes cluster to run your spark jobs on. To set this up follow the instructions [here](SeetingUpAKubernetesCluster.md). **Note you will need to follow the link to the instructions to set up a local [harbor registry](HarborQuickStartDevelopment.md) too**
+Running Piezo web app locally will require setting up a local kubernetes cluster to run your spark jobs on. To set this up follow the instructions [here](https://github.com/ukaea/piezo/wiki/SeetingUpAKubernetesCluster). **Note you will need to follow the link to the instructions to set up a local [harbor registry](https://github.com/ukaea/piezo/wiki/HarborQuickStartDevelopment) too**
 
 The vagrant file used to lauch the K8s cluster also launches a minio server on the master node that can be used as s3 storage during development.
 
@@ -45,7 +45,7 @@ From your local machine, run `cp /path/to/piezo/code/admin.conf C:/Users/{userna
 
 ## Set up a secret containing minio keys
 
-As part of the configuration for the Piezo Web App a secret is required to provide the keys to access S3 storage (Our minio server mentioned above). To set up this secret follow the instructions [here](Connecting-to-S3-storage.md). Remember the name of the secret you create, you will need it in when creating the configuration file (see below).
+As part of the configuration for the Piezo Web App a secret is required to provide the keys to access S3 storage (Our minio server mentioned above). To set up this secret follow the instructions [here](https://github.com/ukaea/piezo/wiki/Connecting-to-S3-storage). Remember the name of the secret you create, you will need it in when creating the configuration file (see below).
 
 
 ## Configuration file
