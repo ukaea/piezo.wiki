@@ -56,12 +56,17 @@ To deploy Piezo in a pod on a kubernetes cluster first follow the [instructions 
 #### Set up Harbor
 To deploy the web app first containerise the code into a docker container that is pull-able from the STFC VPN. It is suggested to use the instance of [harbor running on openstack](https://github.com/ukaea/piezo/wiki/Harbor). To use this, you will first need to create a account and remember your credentials and ensure that your instance of harbor has a repository called piezo-resources.
 
-#### Containerise Piezo
+#### Containerise Piezo Web App
 
+To containerise the web first login to Harbor using your credentials. For example,
+```
+sudo docker login host-172-16-113-64.nubes.stfc.ac.uk
+```
+Note that pushing the image may fail if you do not login as `sudo`.
 
-To containerise the web first login to harbor using your credentials. 
+Navigate to `/vagrant` and run `./package_piezo.sh` This packages the web app for you by build it into a docker image and pushing it to harbor.
 
-Navigate to `/vagrant` and run `./package_piezo.sh` This packages the web app for you by build it into a docker image and pushing it to harbor. 
+Note that problems with the Harbor instance may cause this step to fail: see [Harbor Troubleshooting](HarborTroubleshooting).
 
 #### Deploy Piezo
 From outside your VMs or after changing the `Kubectl` config to point to the cluster where you want to launch piezo, deploy the web app by running `kubectl apply -f deploy_piezo.yaml`. This will deploy piezo into a pod on the cluster and configure ingress rules so that it is possible to communicate with it from outside the cluster. Note this assumes an ingress controller has already been set up on the kubernetes cluster. See [here](https://github.com/ukaea/piezo/wiki/Ingress) for instruction of how to set this up. 
