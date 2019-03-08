@@ -2,10 +2,10 @@
 
 ## Configuration
 
-Before deploying Piezo you must have a `configuration.ini` file within `piezo_web_app/PiezoWebApp/`. You will already find here a file called `example_configuration.ini` that can be renamed and configured. 
+Before deploying Piezo you must have a `configuration.ini` file within `piezo_web_app/PiezoWebApp/`. You will already find here a file called `example_configuration.ini` that can be renamed and configured.
 
 **Never commit your configuration file to GitHub**
- 
+
 ### Logging
 
 Options for the `LoggingLevel` are:
@@ -27,7 +27,7 @@ Options for `RunEnvironment` are:
 * SYSTEM
 * K8S
 
-Upper-case is required 
+Upper-case is required
 
 Use `SYSTEM` for running on your local system and `K8S` for deploying into a pod on a kubernetes cluster
 
@@ -83,6 +83,9 @@ Note that pushing the image may fail if you do not login as `sudo`.
 Navigate to `/vagrant` and run `./package_piezo.sh` This packages the web app for you by build it into a docker image and pushing it to harbor.
 
 Note that problems with the Harbor instance may cause this step to fail: see [Harbor Troubleshooting](HarborTroubleshooting).
+
+**If this fails with the error message: `OCI runtime create failed: container_linux.go:344: starting container process caused "process_linux.go:293: copying bootstrap data to pipe caused \"write init-p: broken pipe\"": unknown`, run `sudo yum downgrade -y containerd.io-1.2.2-3.el7` then retry running `./package_piezo.sh`**
+
 
 #### Deploy Piezo
 From outside your VMs or after changing the `Kubectl` config to point to the cluster where you want to launch piezo, deploy the web app by running `kubectl apply -f deploy_piezo.yaml`. This will deploy piezo into a pod on the cluster and configure ingress rules so that it is possible to communicate with it from outside the cluster. Note this assumes an ingress controller has already been set up on the kubernetes cluster. See [here](https://github.com/ukaea/piezo/wiki/Ingress) for instruction of how to set this up. 
