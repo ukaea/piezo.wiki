@@ -81,3 +81,5 @@ Open `piezo_web_app/PiezoWebApp/run_piezo.py` and click on the green triangle to
 ```
 if __name__ == "__main__":
 ```
+
+The Web app should now be running at `http://localhost:8888/piezo/` Where the port matches that set in the configuration file. This is also a heartbeat handler for the web app which will confirm if the web app is running correctly. For full information on how to then use the web app follow the instructions in the user guide [here](https://github.com/ukaea/piezo/wiki/WebAppUserGuide).
