@@ -30,12 +30,14 @@ The following arguments are optional. If unspecified then their default value wi
 
 |Argument|Description|Minimum|Maximum|Default|
 |---|---|---|---|---|
+|"arguments"|An array of the arguments to be passed to the spark application (in the order to be accepted)|N/A|N/A|N/A|
 |"driver_cores"|The number of cores requested by the spark driver pod (must be multiple of 0.1)|"0.1"|"1"|"0.1"|
 |"driver_core_limit"|The maximum number of core the driver pod can use (must be multiple of 0.1)|"0.2"|"1.2"|"0.2"|
 |"driver_memory"|The memory available to the spark driver pod (megabytes)|"512m"|"2048m"|"512m"|
 |"executors"|The number of executors to be used by the spark job|"1"|"10"|"1"|
 |"executor_cores"|The number of cores requested by each of the spark executor pods (must be multiple of 1)|"1"|"4"|"1"|
 |"executor_memory"|The memory available to each of the spark executor pods (megabytes)|"512m"|"4096m"|"512m"|
+|"label"|A label to tag the spark job with. This can be used for filtering spark jobs later|N/A|N/A|N/A|
 
 Note supplying additional arguments to those specified above will return an error as they can't be processed by the spark operator.
 
