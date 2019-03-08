@@ -61,6 +61,12 @@ Run the system test scripts:
 robot test_scripts/piezo.robot
 ```
 
+This will output in console like this:
+
+![System Tests Example Screenshot](images/SystemTestsExampleScreenshot.png)
+
+The files created by Robot are useful for debugging and can be used as evidence that system tests passed for a pull request. Of the three, `log.html` is particularly useful.
+
 Before/after running system tests delete all Spark jobs running on the Kubernetes cluster:
 ```
 .\src\kubectl.exe delete sparkapplications --all
