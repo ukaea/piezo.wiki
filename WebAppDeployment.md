@@ -35,6 +35,22 @@ Use `SYSTEM` for running on your local system and `K8S` for deploying into a pod
 
 The `K8sClusterConfigFile` value should point to the location of a kubectl configuration file for the kubernetes cluster where you want to run spark jobs. When using `RunEnvironment = K8S` the cluster configuration is picked up directly from the cluster where it is deployed and thus this value does not need to be set.
 
+## Validation rules
+
+Before deploying Piezo you must have a `validation_rules.json` file within `piezo_web_app/PiezoWebApp/`. You will already find here a file called `example_validation_rules.json` that can be renamed and configured.
+
+The structure of the validation rules file is an array of individual input rule definitions. Each rule definition must define the `"input_name"` and `"classification"`.
+
+* `"input_name"` is a unique string identifier for the input (e.g. `"language"`)
+* `"classification"` must be one of the following
+  - `"Fixed"` for a rule that specifies the fixed value of an input (i.e. user input will not be accepted)
+  - `"Required"` for a input that must be specified by the user (i.e. job submissions without this input will be rejected)
+  - `"Optional"` for an input which may be specified by the user, but which will typically take a default value when the user does not provide this
+  - `"Conditional"` for an input which must be specified, but only when the input of another input is set to a certain value
+
+
+
+
 ## Deploying locally for development
 
 #### Get the configuration
