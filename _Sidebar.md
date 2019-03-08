@@ -14,6 +14,7 @@
 - [Monitoring](Monitoring)
 - [Performance Testing](PerformanceTesting)
 - [Setting up a development environment](Setting-up-a-development-environment)
+  - [Setting up a kubernetes cluster](SettingUpAKubernetesCluster)
 - [Spark](Spark)
   - [Development notes](SparkDevNotes)
 - [Testing strategy](TestingStrategy)
