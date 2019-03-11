@@ -35,6 +35,14 @@ Use `SYSTEM` for running on your local system and `K8S` for deploying into a pod
 
 The `K8sClusterConfigFile` value should point to the location of a kubectl configuration file for the kubernetes cluster where you want to run spark jobs. When using `RunEnvironment = K8S` the cluster configuration is picked up directly from the cluster where it is deployed and thus this value does not need to be set.
 
+### S3 Endpoint 
+
+The url including the port to the S3 storage used by the Piezo web app. When using the example minio instance included on openstack this will be `http://172.16.113.201:9000`
+
+### S3KeysSecret
+
+The name of the (secret)[https://github.com/ukaea/piezo/wiki/Connecting-to-S3-storage] present on thje kubernetes cluster that contains the access and secret key for access to the S3 endpoint.
+
 ## Validation rules
 
 Before deploying Piezo you must have a `validation_rules.json` file within `piezo_web_app/PiezoWebApp/`. You will already find here a file called `example_validation_rules.json` that can be renamed and configured.
