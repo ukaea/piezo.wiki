@@ -20,17 +20,11 @@ It is quite possible that accepting the default value for `coreLimit` performs w
 ------------
 
 ## Maximum length of a job name
-_8 March 2019_
+_11 March 2019_
 
-The maximum length of a Kubernetes pod name is 253 characters [[Link]](https://kubernetes.io/docs/concepts/overview/working-with-objects/names/).
+The maximum length of a Spark Operator resource is 63 characters. This is not documented, but is set as a constant in the source code: see `maxNameLength` of [this file](https://github.com/GoogleCloudPlatform/spark-on-k8s-operator/blob/8235902c25b9ac5444fbde67919369f458c167ee/pkg/webhook/patch.go).
 
-The Spark operator appends tags to the pods it creates:
-* driver pods have `-driver` appended (7 characters).
-* executor pods have `-{13 digits}-exec-{executor number}` appended (21 characters for pods 1-9, 22 characters for pods 10-99, and so on).
-
-The current maximum number of executors a job can have is set at 20, and so it seems unlikely that executor pod tags will ever exceed 22 characters.
-
-Setting a hard limit of 200 characters for job names leaves a comfortable 31 characters for any other tags that may be appended to job names. 200 characters should be sufficient for users' needs and is an easy number to remember.
+The job UUID tag length (see below) must be subtracted from this to give the maximum job name submitted by users of the Piezo system.
 
 ------------
 
@@ -51,5 +45,7 @@ P(failure) = ( _j_ 16 ^(-_c_) )^_a_
 Both _c_ and _a_ can be set in `piezo_web_app/PiezoWebApp/src/services/spark_job/spark_job_namer.py`.
 
 From experience, 5 characters is a comfortable string length for users to work with. Plugging this into the formula above with, say, _j_ set to 100 and _a_ set to 10 gives a probability of failure of ~ 6E-41. This is deemed acceptably low.
+
+The remaining character limit available to the user is then 57.
 
 ------------
