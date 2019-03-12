@@ -41,7 +41,7 @@ The url including the port to the S3 storage used by the Piezo web app. When usi
 
 ### S3KeysSecret
 
-The name of the (secret)[https://github.com/ukaea/piezo/wiki/Connecting-to-S3-storage] present on thje kubernetes cluster that contains the access and secret key for access to the S3 endpoint.
+The name of the [secret](https://github.com/ukaea/piezo/wiki/Connecting-to-S3-storage) present on thje kubernetes cluster that contains the access and secret key for access to the S3 endpoint.
 
 ## Validation rules
 
