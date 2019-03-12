@@ -35,7 +35,7 @@ Use `SYSTEM` for running on your local system and `K8S` for deploying into a pod
 
 The `K8sClusterConfigFile` value should point to the location of a kubectl configuration file for the kubernetes cluster where you want to run spark jobs. When using `RunEnvironment = K8S` the cluster configuration is picked up directly from the cluster where it is deployed and thus this value does not need to be set.
 
-### S3 Endpoint 
+### S3 Endpoint
 
 The url including the port to the S3 storage used by the Piezo web app. When using the example minio instance included on openstack this will be `http://172.16.113.201:9000`
 
@@ -47,7 +47,7 @@ The name of the [secret](https://github.com/ukaea/piezo/wiki/Connecting-to-S3-st
 
 Before deploying Piezo you must have a `validation_rules.json` file within `piezo_web_app/PiezoWebApp/`. You will already find here a file called `example_validation_rules.json` that can be renamed and configured.
 
-The structure of the validation rules file is an array of individual input rule definitions. Each rule definition must define the `"input_name"` and `"classification"`.
+The structure of the validation rules file is an array of individual input rule definitions. Each rule definition must define the `"input_name"` and `"classification"`, but other definitions are optional.
 
 * `"input_name"` is a unique string identifier for the input (e.g. `"language"`)
 * `"classification"` must be one of the following
@@ -55,8 +55,11 @@ The structure of the validation rules file is an array of individual input rule 
   - `"Required"` for a input that must be specified by the user (i.e. job submissions without this input will be rejected)
   - `"Optional"` for an input which may be specified by the user, but which will typically take a default value when the user does not provide this
   - `"Conditional"` for an input which must be specified, but only when the input of another input is set to a certain value
-
-
+* `"default"` is the default value of the input if no user input is given (note that this is not used for inputs of classification "Required")
+* `"type"` is the type of input expected. If not specified, by default a `string` input is expected.
+* `"options"` is an array of allowed values for the input
+* `"minimum"` and `"maximum"` give the numerical range for allowed values of the input
+* `"conditional_input_name"` and `"conditional_input_value"` give the name and value for conditional inputs. For example, if `"conditional_input_name"` is `"language"` and `"conditional_input_value"` is `"Scala"` then the input is required when the value of the `"language"` input is `"Scala"`.
 
 
 ## Deploying locally for development
