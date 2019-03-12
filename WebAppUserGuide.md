@@ -41,6 +41,10 @@ The following arguments are optional. If unspecified then their default value wi
 
 Note supplying additional arguments to those specified above will return an error as they can't be processed by the spark operator.
 
+### Get list of jobs
+
+Use a Get request to the `getjobs` handler (`http://host-172-16-113-146.nubes.stfc.ac.uk:31924/piezo/getjobs`) to get the list and status all spark job present on the kubernetes cluster running piezo. This request takes no body arguments. 
+
 ### Get the status of a job
 
 Use a Get request to the `jobstatus` handler (`http://host-172-16-113-146.nubes.stfc.ac.uk:31924/piezo/jobstatus`) to get the status of a spark job run through Piezo. The body of the request is used to specify the spark application. The body is formatted in JSON and takes the following argument:
