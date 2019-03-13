@@ -62,6 +62,14 @@ The structure of the validation rules file is an array of individual input rule 
 * `"conditional_input_name"` and `"conditional_input_value"` give the name and value for conditional inputs. For example, if `"conditional_input_name"` is `"language"` and `"conditional_input_value"` is `"Scala"` then the input is required when the value of the `"language"` input is `"Scala"`.
 
 
+## Building a docker image
+
+Before deploying the web app you need to build a docker image that will be run in each of the spark jobs. This is he image that will run in the spark driver and executor pods and contains all the relevant requirements to run spark jobs.
+
+Once built the image is set in the validation rules [see above]() where it is a fixed argument not settable by the user.
+
+You can use a custom docker image when setting the configuration but we recommend using [these instructions]() to set up a docker image with all requirements met.
+
 ## Deploying locally for development
 
 #### Get the configuration
