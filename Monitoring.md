@@ -15,7 +15,7 @@ Add the following line to your local machine's host file as this will allow you 
 ```
 172.28.128.10 prometheus.piezo.ac.uk
 ```
-subsituting the Ip for whatever your cluster IP address is.
+subsituting the Ip for whatever your cluster IP address is and the URL for the master of the kubernetes cluster.
 
 
 Next install Prometheus on your working cluster by first running:
@@ -72,7 +72,7 @@ Note the application specific metrics will be exposed by the spark-operator pod 
 
 ## Configuring prometheus to scrape the metrics
 
-Now that the metrics are exposed it is possible to configure prometheus to scrape these metrics and expose them on the dashboard. To do this yu first need to set up a service that will forward the metrics.
+Now that the metrics are exposed it is possible to configure prometheus to scrape these metrics and expose them on the dashboard. To do this you first need to set up a service that will forward the metrics.
 
 This is defined by the following yaml file:
 
@@ -85,13 +85,13 @@ metadata: # service specific information
     spark-role: monitor
 spec:
   selector:
-    test: monitor # name of a lable to match on pods. The service will then apply to all pods which contain this lable
+    test: monitor # name of a lable to match on pods. The service will then apply to all pods which contain this label
   ports:
   - name: web
     port: 8090 # port where metrics are exposed
 ```
 
-Lables can be assigned to drivers and executors by including the following lines in the applications yaml file.
+Labels can be assigned to drivers and executors by including the following lines in the applications yaml file.
 
 ```
 spec:
@@ -103,7 +103,7 @@ spec:
       test: monitor
 ```
 
-The service are then analysed by prometheus service monitors. These have similar definitions as services and look for sevices that have the lables that match their selector. An example service monitor to monitor the above service could be:
+The service are then analysed by prometheus service monitors. These have similar definitions as services and look for services that have the labels that match their selector. An example service monitor to monitor the above service could be:
 
 ```
 apiVersion: monitoring.coreos.com/v1
@@ -120,7 +120,7 @@ spec:
     spark-role: monitor
 ```
 
-Note by default the service monitor must be in the same namespace as the prometheus operator to be picked up. Also he prometheus operator has a `serviceMonitorSelector` seting that has a list of lables that must be matched with those in the metadata of the service monitor for it to be included. This can be found in the CRD definition of prometheus installed on your machine that can be accessed by running `kubectl get prometheus -o yaml --all-namespaces`. Ensuring that the selctor here is satisfied by your service monitor it should now be picked up by prometheus.
+Note by default the service monitor must be in the same namespace as the prometheus operator to be picked up. Also he prometheus operator has a `serviceMonitorSelector` setting that has a list of labels that must be matched with those in the metadata of the service monitor for it to be included. This can be found in the CRD definition of prometheus installed on your machine that can be accessed by running `kubectl get prometheus -o yaml --all-namespaces`. Ensuring that the selector here is satisfied by your service monitor it should now be picked up by prometheus.
 
 With this correctly configured you should now find extra metrics available in the dropdown menu of the prometheus dashboard.
 
