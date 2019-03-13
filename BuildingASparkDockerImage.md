@@ -8,7 +8,7 @@ These instructions provide the steps to create a docker image running spark 2.4 
 
 * A docker registry that you can push your image to and that is pullable from the kubernetes cluster running the Piezo web app. See [Setting up a harbor repository](https://github.com/ukaea/piezo/wiki/Harbor) for instructions on how to set one of these up.
 
-* A public repository in your docker registry called piezo_resources
+* A public repository in your docker registry called `piezo-resources`
 
 ## The docker file
 
@@ -42,4 +42,4 @@ After ensuring that both the base docker image and the metrics configuartion fil
 ```
 This will build and tag the docker image calling it `piezo-spark-image:latest` and push it to the `piezo_resources` repository in your docker registry.
 
-Finally ensure that the default value for image in the `validation.json` configuration file is set to: `URL_OF_DOCKER_REGISTORY/piezo_resources/piezo-spark-image:latest`.
+Finally ensure that the default value for image in the `validation.json` configuration file is set to: `URL_OF_DOCKER_REGISTORY/piezo-resources/piezo-spark-image:latest`.
