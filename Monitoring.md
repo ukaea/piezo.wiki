@@ -45,18 +45,10 @@ Grafana provides a better looking dashboard whilst hooking into the prometheus d
 # Monitoring spark applications with prometheus
 The spark application comes with a built in option to expose application, driver and executor specific metric to prometheus. To enable this you first need to ensure that when you install the spark operator you install it with the option `-enable-metrics=true`. Currently this is assigned by default.
 
-You also need to ensure that the docker image you have running in your containers contains the relevant components to export and expsoe the metrics. In particular you need to add the prometheus JMX exported Java agent jar and add the configuration rules which can be found in `code/prometheus/conf`. This can either be achieved by using the base spark operator docker image with prometheus `gcr.io/spark-operator/spark:v2.4.0-gcs-prometheus` or by including the following code in a docker file when building your image:
-```
-# Setup for the Prometheus JMX exporter.
-RUN mkdir -p /etc/metrics/conf
-# Add the Prometheus JMX exporter Java agent jar for exposing metrics sent to the JmxSink to Prometheus.
-ADD https://repo1.maven.org/maven2/io/prometheus/jmx/jmx_prometheus_javaagent/0.3.1/jmx_prometheus_javaagent-0.3.1.jar /prometheus/
+You also need to ensure that the docker image you have running in your containers contains the relevant components to export and expose the metrics. In particular you need to add the prometheus JMX exported Java agent jar and add the configuration rules which can be found in `Spark/conf`. For many applications you may also need python support and S3 access in your spark applications so follow the [instructions here](https://github.com/ukaea/piezo/wiki/BuildingASparkDockerImage) on how to build a docker image containing all the requirements.
 
-COPY path_to_conf/metrics.properties /prometheus/
-COPY path_to_conf/prometheus.yaml /prometheus/
-```
+The piezo web app will then run applications that are able to export metrics from their pods. This is all achieved automatically as the web app adds the following lines to the manifest of each spark application configuring the pods to expose metrics. 
 
-Either way this will include the required resources in your docker image and you can tell your spark application to expose metrics by including the following in the application's yaml file:
 ```
   monitoring:
     exposeDriverMetrics: true
@@ -85,7 +77,7 @@ metadata: # service specific information
     spark-role: monitor
 spec:
   selector:
-    test: monitor # name of a lable to match on pods. The service will then apply to all pods which contain this label
+    test: monitor # name of a label to match on pods. The service will then apply to all pods which contain this label
   ports:
   - name: web
     port: 8090 # port where metrics are exposed
