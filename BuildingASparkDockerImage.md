@@ -6,13 +6,13 @@ These instructions provide the steps to create a docker image running spark 2.4 
 
 * Docker
 
-* A docker registry that you can push your image to and that is pullable from the kubernetes cluster running the Piezo web app. See [Setting up a harbor repository]() for instructions on how to set one of these up.
+* A docker registry that you can push your image to and that is pullable from the kubernetes cluster running the Piezo web app. See [Setting up a harbor repository](https://github.com/ukaea/piezo/wiki/Harbor) for instructions on how to set one of these up.
 
 * A public repository in your docker registry called piezo_resources
 
 ## The docker file
 
-The docker file for the spark image can be found in the folder [spark](). The content of the docker file is shown below:
+The docker file for the spark image can be found in the folder [Spark](). The content of the docker file is shown below:
 ```
 FROM gitlab-registry.cern.ch/db/spark-service/docker-registry/spark:v2.4.0-hadoop3-0.7
 
