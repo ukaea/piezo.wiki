@@ -66,9 +66,9 @@ The structure of the validation rules file is an array of individual input rule 
 
 Before deploying the web app you need to build a docker image that will be run in each of the spark jobs. This is he image that will run in the spark driver and executor pods and contains all the relevant requirements to run spark jobs.
 
-Once built the image is set in the validation rules [see above]() where it is a fixed argument not settable by the user.
+Once built the image is set in the validation rules [see above](https://github.com/ukaea/piezo/wiki/WebAppDeployment#validation-rules) where it is a fixed argument not settable by the user.
 
-You can use a custom docker image when setting the configuration but we recommend using [these instructions]() to set up a docker image with all requirements met.
+You can use a custom docker image when setting the configuration but we recommend using [these instructions](https://github.com/ukaea/piezo/wiki/BuildingASparkDockerImage) to set up a docker image with all requirements met.
 
 ## Deploying locally for development
 
