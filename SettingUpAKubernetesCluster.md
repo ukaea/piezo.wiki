@@ -50,8 +50,8 @@ From within your `master-k8s` VM navigate to `~/code` and run:
 
 To check the installation was completed successfully run `kubectl get pods --all-namespaces` and check you have a pod containing the name spark-operator that has the status `running`. Now your machine is provisioned to run spark applications as outlined in [Running_examples.md](https://github.com/ukaea/piezo/blob/master/Docs/Running_examples.md).
 
-The cluster can be configured further to allow extraction of metrics about the cluster and from spark applications by following the instructions in [prometheus.md](https://github.com/ukaea/piezo/blob/master/Docs/prometheus.md).
+The cluster can be configured further to allow extraction of metrics about the cluster and from spark applications by following the instructions in [monitoring](https://github.com/ukaea/piezo/wiki/Monitoring).
 
-Note certain jobs will require setting up a local docker registry which can be achieved by following the instructions in [Setting up a docker registory](Harbor.md)
+Note certain jobs will require setting up a local docker registry which can be achieved by following the instructions in [Setting up a docker registory](https://github.com/ukaea/piezo/wiki/Harbor)
 
 When done with the cluster run `logout` to exit the VM. To stop the machines run `vagrant halt`, to destroy the machines `vagrant destroy`.
