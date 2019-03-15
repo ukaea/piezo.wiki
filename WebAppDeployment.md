@@ -76,14 +76,18 @@ To check the web app is running send a get request to `localhost:8888/piezo/` wh
 
 If the app fails to launch it is possible that it is conflicting with a port that is already in use. Change the port which the web app listens on away from 8888 if this is the case.
 
-## Deploying on openstack kubernetes cluster
+## Deploying on OpenStack Kubernetes cluster
 
-To deploy Piezo in a pod on a kubernetes cluster first follow the [instructions to set up your development environment](https://github.com/ukaea/piezo/wiki/Setting-up-a-development-environment) to set up a local kubernetes cluster with docker. This is not strictly needed but you do need a machine with the entire repository on it with access to docker.
+To deploy Piezo in a pod on a Kubernetes cluster first follow the [instructions to set up your development environment](https://github.com/ukaea/piezo/wiki/Setting-up-a-development-environment) to set up a local Kubernetes cluster with Docker. This is not strictly needed but you do need a machine with the entire repository on it with access to Docker.
 
 #### Set up Harbor
-To deploy the web app first containerise the code into a docker container that is pull-able from the STFC VPN. It is suggested to use the instance of [harbor running on openstack](https://github.com/ukaea/piezo/wiki/Harbor). To use this, you will first need to create a account and remember your credentials and ensure that your instance of harbor has a repository called piezo-resources.
+To deploy the web app first containerise the code into a Docker container that can be pulled from the STFC VPN. It is suggested to use the instance of [Harbor running on OpenStack](https://github.com/ukaea/piezo/wiki/Harbor). To use this, you will first need to create a account and ensure that your instance of Harbor has a repository called `piezo-resources`.
 
-#### Containerise Piezo Web App
+#### Containerise & Deploy Piezo Web App
+
+This step must be performed on a Linux system with Ansible, Docker for Python (via `pip`), and Kubectl installed. Kubectl must be configured to the Kubernetes cluster where the web app will be deployed.
+
+An Ingress controller must have already been set up on the Kubernetes cluster. See [here](https://github.com/ukaea/piezo/wiki/Ingress) for instruction of how to set this up.
 
 To containerise the web first login to Harbor using your credentials. For example,
 ```
@@ -91,15 +95,12 @@ sudo docker login host-172-16-113-64.nubes.stfc.ac.uk
 ```
 Note that pushing the image may fail if you do not login as `sudo`.
 
-Navigate to `/vagrant` and run `./package_piezo.sh` This packages the web app for you by build it into a docker image and pushing it to harbor.
+Navigate to `web_app_deployment` and run `ansible-playbook deploy_we_app.yml`. If the URL of the Harbor instance and/or of the Kubernetes cluster have changed, then these will need updating in `web_app_deployment/deploy_web_app.yml` first.
 
 Note that problems with the Harbor instance may cause this step to fail: see [Harbor Troubleshooting](HarborTroubleshooting).
 
 **If this fails with the error message: `OCI runtime create failed: container_linux.go:344: starting container process caused "process_linux.go:293: copying bootstrap data to pipe caused \"write init-p: broken pipe\"": unknown`, run `sudo yum downgrade -y containerd.io-1.2.2-3.el7` then retry running `./package_piezo.sh`**
 
-
-#### Deploy Piezo
-From outside your VMs or after changing the `Kubectl` config to point to the cluster where you want to launch piezo, deploy the web app by running `kubectl apply -f deploy_piezo.yaml`. This will deploy piezo into a pod on the cluster and configure ingress rules so that it is possible to communicate with it from outside the cluster. Note this assumes an ingress controller has already been set up on the kubernetes cluster. See [here](https://github.com/ukaea/piezo/wiki/Ingress) for instruction of how to set this up. **If an instance of the piezo web app is already running you must first delete the current deployment by running `kubectl delete deployment piezo-web-app` before running the deployment script.**
 
 #### Ensure Piezo is running
 To check the web app is running send a get request to `http://host-172-16-113-146.nubes.stfc.ac.uk:31924/piezo/` which should return `{"status": "success", "data": {"running": "true"}}`
