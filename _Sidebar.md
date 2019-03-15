@@ -1,5 +1,6 @@
 - [Home](Home)
 - [ArchitectureOverview](ArchitectureOverview)
+- [Building the Spark Docker Image](BuildingASparkDockerImage)
 - [Connecting to S3](Connecting-to-S3-storage)
 - [Definitions](Definitions)
 - [Harbor Docker registry](Harbor)
