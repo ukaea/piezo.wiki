@@ -5,7 +5,7 @@ Kubernetes allows for monitoring using prometheus and Grafana interfaces.
 
 Before installing prometheus we will first install ingress allowing us to access the prometheus dashboard outside of the kubernetes cluster.
 
-To install the ingress controller run:
+To install the ingress controller run on the kubernetes master:
 ```
 helm install stable/nginx-ingress
 ```
@@ -18,7 +18,7 @@ Add the following line to your local machine's host file as this will allow you 
 subsituting the Ip for whatever your cluster IP address is and the URL for the master of the kubernetes cluster.
 
 
-Next install Prometheus on your working cluster by first running:
+Next install Prometheus on your working cluster by first running on the kubernetes master:
 ```
 helm install stable/prometheus-operator --name piezo-monitor --set prometheus.prometheusSpec.routePrefix=/prometheus/ --set prometheus.prometheusSpec.externalUrl=prometheus.piezo.ac.uk:{ingress port}/prometheus/
 ```
