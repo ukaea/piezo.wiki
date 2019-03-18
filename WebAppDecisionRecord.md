@@ -26,6 +26,12 @@ The maximum length of a Spark Operator resource is 63 characters. This is not do
 
 The job UUID tag length (see below) must be subtracted from this to give the maximum job name submitted by users of the Piezo system.
 
+_18 March 2019_
+
+Exposing metrics from the spark pods creates services which are required to run for the spark job to be submitted. These services append a `POSTFIX` and a timestamp with random component to the job name as can been seen [here](https://github.com/apache/spark/blob/d4542a8ba80c833f8ca9a1d2a7fd25e5a3792c74/resource-managers/kubernetes/core/src/main/scala/org/apache/spark/deploy/k8s/features/DriverServiceFeatureStep.scala) where the driver service is created. This now becomes the limiting factor setting a character limit of 35. 
+
+Once again, the job UUID tag length (see below) must be subtracted from this to give the maximum job name submitted by users of the Piezo system. 
+
 ------------
 
 ## Job UUID tag length
