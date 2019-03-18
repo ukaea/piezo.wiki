@@ -43,7 +43,10 @@ Note supplying additional arguments to those specified above will return an erro
 
 ### Get list of jobs
 
-Use a Get request to the `getjobs` handler (`http://host-172-16-113-146.nubes.stfc.ac.uk:31924/piezo/getjobs`) to get the list and status all spark job present on the kubernetes cluster running piezo. This request takes no body arguments. 
+Use a Get request to the `getjobs` handler (`http://host-172-16-113-146.nubes.stfc.ac.uk:31924/piezo/getjobs`) to get the list and status all spark job present on the kubernetes cluster running piezo. This request takes a body formatted as a JSON. To return all spark applications then leave the JSON body empty `{}`. You can also filter the list of applications by the label assigned to them when they were submitted (if this was used: value of the optional `label` argument when submitting a job). To do this your body should be:
+``` 
+{'label': '<value of label used>'}
+```
 
 ### Get the status of a job
 
