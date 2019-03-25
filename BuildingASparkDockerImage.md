@@ -17,7 +17,7 @@ These instructions provide the steps to create a docker image running spark 2.4 
 
 ## The docker file
 
-The docker file for the spark image can be found in the folder [Spark](). The content of the docker file is shown below:
+The docker file for the spark image can be found in the folder [Spark](https://github.com/ukaea/piezo/blob/master/Spark/Dockerfile). The content of the docker file is shown below:
 ```
 FROM gitlab-registry.cern.ch/db/spark-service/docker-registry/spark:v2.4.0-hadoop3-0.7
 
