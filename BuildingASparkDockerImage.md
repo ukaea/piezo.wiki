@@ -1,3 +1,8 @@
+# Important note
+
+*There is currently an issue in the spark operator that prevents metrics from being exported from the spark driver and executor pods. Hopefully this will be fixed in the future. When this occurs the operator will need updating on the kuberenets cluster, this can be done by running `helm del {name of spark operator}` on the kubernetes master then re- installing it using the install spark operator script as shown in [setting up a development environment](https://github.com/ukaea/piezo/wiki/SettingUpAKubernetesCluster). The configuration included in the docker image will also need updating. This is achieved by replacing the content of `Spark/conf/prometheus.yaml` with the updated file found [here](https://github.com/GoogleCloudPlatform/spark-on-k8s-operator/blob/master/spark-docker/conf/prometheus.yaml).
+It is suggested that you check that this is up to date before each deployment of the Piezo web app*
+
 # Building a spark docker image
 
 These instructions provide the steps to create a docker image running spark 2.4 with hadoop 3.0.7 to be run in the driver and executor pods of spark jobs run through the Piezo web app. The image contains the necessary requirements to run both python and Scala jobs as well as having the correct jars to connect to S3 storage and export metrics to Prometheus and Grafana
