@@ -29,17 +29,13 @@ Check that all pods are running by using the command:
 kubectl get pods  -n monitoring
 ```
 
-Finally apply the ingress rules to access the prometheus dashboard by running:
-```
-kubectl apply -f ~/code/ingress/prometheus-ingress-local.yaml
-```
-This will also have configure ingress rules for Grafana (see below).
+During the deployment of the Piezo Web app (see [here](https://github.com/ukaea/piezo/wiki/WebAppDeployment)), ingress rules will automatically be configured to provide access to prometheus and Grafana from outside of the kubernetes cluster.
 
-Once all pods are up and running and ingress rules are set you can access the prometheus dashboard navigating to `prometheus.piezo.ac.uk:{ingress port}/prometheus/graph` in your local browser.
+Once all pods are up and running and ingress rules are set you can access the prometheus dashboard navigating to `{kubernetes mnaster URL}:{ingress port}/prometheus/graph` in your local browser.
 
 
 ## Linking with Grafana
-Grafana provides a better looking dashboard whilst hooking into the prometheus datasource for you. Following the instructions above for prometheus will have installed all requirments for Grafana for you and will have set the ingress rules required to access the dashboard. To access the Grafana dashboard on your machine just open up a browser and navigate to: `prometheus.piezo.ac.uk:{ingress port}/` where you will see the Grafana dashboard. On your first visit you will be required to login using the credentials `username: admin`, `password: prom-operator`.
+Grafana provides a better looking dashboard whilst hooking into the prometheus datasource for you. Following the instructions above for prometheus will have installed all requirments for Grafana for you and will have set the ingress rules required to access the dashboard. To access the Grafana dashboard on your machine just open up a browser and navigate to: `{kubernetes master URL}:{ingress port}/` where you will see the Grafana dashboard. On your first visit you will be required to login using the credentials `username: admin`, `password: prom-operator`.
 
 
 # Monitoring spark applications with prometheus
