@@ -1,7 +1,8 @@
 # Web App Deployment Guide
 
-## 
-Prior to deploying the Piezo Web app you must first ensure that you have a suitable environment set up. Namely access to a kubernetes cluster with sufficient resources available for your jobs. This cluster should also have `helm` installed and the `spark operator`. See [setting up a development environment](https://github.com/ukaea/piezo/wiki/SettingUpAKubernetesCluster) for instructions on how to do set these up. Additionally if you want to make use of the monitoring resources available through Prometheus you should follow the instructions in [monitoring](https://github.com/ukaea/piezo/wiki/Monitoring) to install the Prometheus operator. Note the ingress rules will automatically be applied in the web app deployment.
+## Ensure your environment is prepared
+Prior to deploying the Piezo Web app you must first ensure that you have a suitable environment set up. Namely access to a kubernetes cluster with sufficient resources available for your jobs. This cluster should also have `helm` installed and the `spark operator`. See [setting up a development environment](https://github.com/ukaea/piezo/wiki/SettingUpAKubernetesCluster) for instructions on how to do set these up. 
+Additionally if you want to make use of the monitoring resources available through Prometheus you should follow the instructions in [monitoring](https://github.com/ukaea/piezo/wiki/Monitoring) to install the Prometheus operator. Note the ingress rules will automatically be applied in the web app deployment.
 
 ## Configuration
 
