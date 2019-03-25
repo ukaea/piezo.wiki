@@ -36,12 +36,19 @@ We are using the base docker image `gitlab-registry.cern.ch/db/spark-service/doc
 
 The rest of the docker file is concerned with adding additional jars and configuration files to the docker image so that it supports exporting metrics about the spark job to prometheus. The directory `conf/` contains two configuration files that align with the format of metrics that are produced with by the spark pods through the spark operator. These configurations therefore need to match the format of the metrics from the spark operator and as such it is reccomended to regularly check for updates and ensure the configuration is updated when the spark operator gets updated. These configuration files are taken directly from the [spark operator's github page](https://github.com/GoogleCloudPlatform/spark-on-k8s-operator/tree/master/spark-docker/conf) and so to update the files use the content available at this [link](https://github.com/GoogleCloudPlatform/spark-on-k8s-operator/tree/master/spark-docker/conf) and use the content to overwrite the files in your local directory before building the docker image.
 
-## Building the docker file
+## Building the Docker file
 
-After ensuring that both the base docker image and the metrics configuartion files are up to date you can build the docker file by running:
+After ensuring that both the base Docker image and the metrics configuration files are up to date you can build the Docker file by running:
 ```
-./build_spark_image.sh URL_OF_DOCKER_REGISTORY # replace with your own URL
+./build_spark_image.sh DOCKER_REGISTORY_LOCATION # replace with your own location
 ```
-This will build and tag the docker image calling it `piezo-spark-image:latest` and push it to the `piezo_resources` repository in your docker registry.
 
-Finally ensure that the default value for image in the `validation.json` configuration file is set to: `URL_OF_DOCKER_REGISTORY/piezo-resources/piezo-spark-image:latest`.
+For example,
+```
+./build_spark_image.sh host-172-16-113-64.nubes.stfc.ac.uk
+```
+Take care not to include the protocol (e.g. `https://`) or the final `/`.
+
+This will build and tag the Docker image calling it `piezo-spark-image:latest` and push it to the `piezo_resources` repository in your Docker registry.
+
+Finally ensure that the default value for image in the `validation.json` configuration file is set to: `DOCKER_REGISTORY_LOCATION/piezo-resources/piezo-spark-image:latest`.
