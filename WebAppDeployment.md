@@ -1,7 +1,7 @@
 # Web App Deployment Guide
 
 ## Ensure your environment is prepared
-Prior to deploying the Piezo Web app you must first ensure that you have a suitable environment set up. Namely access to a kubernetes cluster with sufficient resources available for your jobs. This cluster should also have `helm` installed and the `spark operator`. See [setting up a development environment](https://github.com/ukaea/piezo/wiki/SettingUpAKubernetesCluster) for instructions on how to do set these up. 
+Prior to deploying the Piezo Web app you must first ensure that you have a suitable environment set up. Namely access to a kubernetes cluster with sufficient resources available for your jobs. This cluster should also have `helm` installed and the `spark operator`. See [setting up a development environment](https://github.com/ukaea/piezo/wiki/SettingUpAKubernetesCluster) for instructions on how to do set these up.
 Additionally if you want to make use of the monitoring resources available through Prometheus you should follow the instructions in [monitoring](https://github.com/ukaea/piezo/wiki/Monitoring) to install the Prometheus operator. Note the ingress rules will automatically be applied in the web app deployment.
 
 ## Configuration
@@ -39,13 +39,13 @@ Use `SYSTEM` for running on your local system and `K8S` for deploying into a pod
 
 The `K8sClusterConfigFile` value should point to the location of a kubectl configuration file for the kubernetes cluster where you want to run spark jobs. When using `RunEnvironment = K8S` the cluster configuration is picked up directly from the cluster where it is deployed and thus this value does not need to be set.
 
-### S3 Endpoint
+### Storage
 
-The url including the port to the S3 storage used by the Piezo web app. When using the example minio instance included on openstack this will be `http://172.16.113.201:9000`
+`S3Endpoint` is the URL of the S3 storage used by the Piezo web app. This should include the protocol and the port (if applicable). For example, when using the Minio instance for system tests this will be `http://172.16.113.201:9000`.
 
-### S3KeysSecret
+`S3KeysSecret` is the name of the [secret](https://github.com/ukaea/piezo/wiki/Connecting-to-S3-storage) present on the Kubernetes cluster that contains the access and secret key for access to the S3 endpoint.
 
-The name of the [secret](https://github.com/ukaea/piezo/wiki/Connecting-to-S3-storage) present on thje kubernetes cluster that contains the access and secret key for access to the S3 endpoint.
+`SecretsDir` is the path of the directory where the secrets files are. On a Kubernetes system deployment this must always match the value of the secrets mount path in `/web_app_deployment/roles/kubectl/templates/deploy_web_app.yml.j2`. When running the web app from a local machine, set this to a directory where files named `access_key` and `secret_key` contain the corresponding key values.
 
 ## Validation rules
 
