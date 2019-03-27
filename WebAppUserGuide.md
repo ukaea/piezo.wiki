@@ -37,7 +37,7 @@ The following arguments are optional. If unspecified then their default value wi
 |"executors"|The number of executors to be used by the spark job|"1"|"10"|"1"|
 |"executor_cores"|The number of cores requested by each of the spark executor pods (must be multiple of 1)|"1"|"4"|"1"|
 |"executor_memory"|The memory available to each of the spark executor pods (megabytes)|"512m"|"4096m"|"512m"|
-|"label"|A label to tag the spark job with. This can be used for filtering spark jobs later|N/A|N/A|N/A|
+|"label"|A label to tag the spark job with. This can be used for filtering spark jobs later. A label can consist of lower and upper case letter (`a`-`z`, `A`-`Z`) as well as numbers (`0`-`9`) and dashes (`-`). The label can't start or end with a dash and is restricted to 63 characters.|N/A|N/A|N/A|
 
 Note supplying additional arguments to those specified above will return an error as they can't be processed by the spark operator.
 
