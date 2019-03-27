@@ -19,11 +19,11 @@ Required arguments must be provided by the user and an error will be returned if
 
 |Argument|Description|
 |---|---|
-|"name"|Your name for the spark application you are running|
+|"name"|Your name for the spark application you are running. This can be composed of lowercase letters (`a`-`z`), digits (`0`-`9`), dots (`.`) and hyphens (`-`). Each dot and hyphen must be surrounded by a letter or digit. The maximum name length is 29 characters.|
 |"path_to_main_app_file"|The path to the location of your main spark application file|
 |"language"|The language which your spark application is written in. Must be either "Python" or "Scala"|
 |"python_version"|The version of python your spark application is run in. Must be either '2' or '3'. **Note invalid argument if language is not Python**|
-|"main_class"|The path to the main class for your Scala spark application **Note invalid argument if language is not Scala**| 
+|"main_class"|The path to the main class for your Scala spark application **Note invalid argument if language is not Scala**|
 
 #### Optional arguments
 The following arguments are optional. If unspecified then their default value will be used. Note errors will be returned if the values for the arguments are outside of the allowed range.
@@ -44,7 +44,7 @@ Note supplying additional arguments to those specified above will return an erro
 ### Get list of jobs
 
 Use a Get request to the `getjobs` handler (`http://host-172-16-113-146.nubes.stfc.ac.uk:31924/piezo/getjobs`) to get the list and status all spark job present on the kubernetes cluster running piezo. This request takes a body formatted as a JSON. To return all spark applications then leave the JSON body empty `{}`. You can also filter the list of applications by the label assigned to them when they were submitted (if this was used: value of the optional `label` argument when submitting a job). To do this your body should be:
-``` 
+```
 {'label': '<value of label used>'}
 ```
 
