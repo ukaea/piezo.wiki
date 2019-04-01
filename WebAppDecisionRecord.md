@@ -59,5 +59,10 @@ The remaining character limit available to the user is then 57.
 ## Updating validation rules
 _1 April 2019_
 
-The method chosen to configure the web app to use updated validation rules involves scaling the web app to 0 replicas (essentially switching it off) before resetting the replicas to 1 which will re-initiate the web app. Downtime should be limited to just a couple of seconds. Any update without restarting the pod would require entirely rebuilding and restarting the web app. The simplest way by hand to restart the pod is to delete it which will cause a new copy to initiate, however with the kubernetes unique id added to each pod name, automating this process would become more complicated. As such scaling the replicas appears to be the simplest option without many drawbacks. 
+The method chosen to configure the web app to use updated validation rules involves scaling the web app to 0 replicas (essentially switching it off) before resetting the replicas to 1 which will re-initiate the web app. Downtime should be limited to just a couple of seconds. 
+
+Any update without restarting the pod would require entirely rebuilding and restarting the web app. The simplest way by hand to restart the pod is to delete it which will cause a new copy to initiate, however with the kubernetes unique id added to each pod name, automating this process would become more complicated. As such scaling the replicas appears to be the simplest option without many drawbacks. 
+
 Another possible route would be to save the configmap with a new name and edit this in the deployment and using kubectl apply. This would cause a rolling update removing any downtime. However, periodic clean-ups of old configmaps would be required and it would require careful attention to keeping track and updating the correct manifests created during deployment. It would also not get around the issue of logs being lost when the pods are updated as these are currently saved in the pod.
+
+------------
