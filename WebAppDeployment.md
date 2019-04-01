@@ -65,6 +65,16 @@ The structure of the validation rules file is an array of individual input rule 
 * `"minimum"` and `"maximum"` give the numerical range for allowed values of the input
 * `"conditional_input_name"` and `"conditional_input_value"` give the name and value for conditional inputs. For example, if `"conditional_input_name"` is `"language"` and `"conditional_input_value"` is `"Scala"` then the input is required when the value of the `"language"` input is `"Scala"`.
 
+The web app will read the validation rules in the form of a [configmap](https://kubernetes.io/docs/tasks/configure-pod-container/configure-pod-configmap/). Before deploying the app you will need to put this configmap onto the kubernetes cluster by running:
+```
+kubectl create configmap validation-rules --from-file=validation_rules.json
+``` 
+
+Once the web app is running you can update the validation rules without rebuilding the whole web app. Simply edit and save your validation_rules.json file and run:
+```
+sh update_validation_rules.sh
+```
+**Note: The above steps must be run from the PiezoWebApp directory.**
 
 ## Building a docker image
 
