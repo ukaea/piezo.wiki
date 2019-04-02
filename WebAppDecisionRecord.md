@@ -34,6 +34,7 @@ Once again, the job UUID tag length (see below) must be subtracted from this to 
 
 
 _02 April 2019_
+
 Recent activity in the spark operator codebase suggests that future work might enable longer names and as such the restriction of job name may be relaxed a bit. Keep track of this issue for updates: https://github.com/GoogleCloudPlatform/spark-on-k8s-operator/issues/465 .
 
 ------------
