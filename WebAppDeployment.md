@@ -41,7 +41,7 @@ The `K8sClusterConfigFile` value should point to the location of a kubectl confi
 
 ### Tidy Frequency
 
-The `TidyFrequency` value is the number of seconds between automated calls to the `tidyjobs` handler. Thus this is the maximum time possible between a job completing and being deleted after it's logs have been written to S3. Note the `tidyjobs` handler can still be called manually between automated calls.
+The `TidyFrequency` value is the number of seconds between automated calls to the `tidyjobs` handler. Thus this is the maximum time possible between a job completing and being deleted after its logs have been written to storage. Note the `tidyjobs` handler can still be called manually between automated calls.
 
 ### Storage
 
@@ -72,7 +72,7 @@ The structure of the validation rules file is an array of individual input rule 
 The web app will read the validation rules in the form of a [configmap](https://kubernetes.io/docs/tasks/configure-pod-container/configure-pod-configmap/). Before deploying the app you will need to put this configmap onto the kubernetes cluster by running:
 ```
 kubectl create configmap validation-rules --from-file=validation_rules.json
-``` 
+```
 
 Once the web app is running you can update the validation rules without rebuilding the whole web app. Simply edit and save your validation_rules.json file and run:
 ```
