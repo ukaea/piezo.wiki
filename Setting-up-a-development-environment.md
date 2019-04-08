@@ -63,6 +63,7 @@ LoggingLevel = INFO
 ApplicationPort = 8888
 RunEnvironment = SYSTEM
 K8sClusterConfigFile = /Path/to/config/for/k8s/to/run/jobs/on
+TidyFrequency = NUMBER_OF_SECONDS_BETWEEN_AUTOMATED_CALLS_TO_TIDY_JOBS_HANDLER
 
 [Storage]
 S3Endpoint = URL_OF_S3
