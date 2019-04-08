@@ -39,6 +39,10 @@ Use `SYSTEM` for running on your local system and `K8S` for deploying into a pod
 
 The `K8sClusterConfigFile` value should point to the location of a kubectl configuration file for the kubernetes cluster where you want to run spark jobs. When using `RunEnvironment = K8S` the cluster configuration is picked up directly from the cluster where it is deployed and thus this value does not need to be set.
 
+### Tidy Frequency
+
+The `TidyFrequency` value is the number of seconds between automated calls to the `tidyjobs` handler. Thus this is the maximum time possible between a job completing and being deleted after it's logs have been written to S3. Note the `tidyjobs` handler can still be called manually between automated calls.
+
 ### Storage
 
 `S3Endpoint` is the URL of the S3 storage used by the Piezo web app. This should include the protocol and the port (if applicable). For example, when using the Minio instance for system tests this will be `http://172.16.113.201:9000`.
