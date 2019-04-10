@@ -83,7 +83,7 @@ Use DELETE requests to the `deletejob` handler (`http://host-172-16-113-146.nube
 ### Output files for a job
 
 Output files for a job are written to storage in a bucket that users may not have direct access to.
-Log files are also written to storage, either manually by calling the [Write Logs](###-write-logs) handler or the [Tidy Jobs](###-tidy-jobs) handler, or automatically a short time after completion/failure.
+Log files are also written to storage, either manually by calling the [Write Logs](#write-logs) handler or the [Tidy Jobs](#tidy-jobs) handler, or automatically a short time after completion/failure.
 
 Use a GET request to the `outputfiles` handler (`http://host-172-16-113-146.nubes.stfc.ac.uk:31924/piezo/deletejob`) to get a list of files output by a job run through Piezo.
 The body of the request is used to specify the spark application.
