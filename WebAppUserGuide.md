@@ -86,7 +86,7 @@ Use GET requests to the `getlogs` handler (`http://host-172-16-113-146.nubes.stf
 
 ### Delete a job
 
-Use DELETE requests to the `deletejob` handler (`http://host-172-16-113-146.nubes.stfc.ac.uk:31924/piezo/deletejob`) to delete a spark jobs run through Piezo. The body of the request is used to specify the spark application. The body is formatted in JSON and takes the following argument.
+Use DELETE requests to the `deletejob` handler (`http://host-172-16-113-146.nubes.stfc.ac.uk:31924/piezo/deletejob`) to delete a spark job run through Piezo. The body of the request is used to specify the spark application. The body is formatted in JSON and takes the following argument.
 
 * `job_name` - The name of the spark application you are deleting
 
