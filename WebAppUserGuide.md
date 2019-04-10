@@ -4,6 +4,18 @@
 
 **The port used to connect to Piezo is determined when the [ingress](https://github.com/ukaea/piezo/wiki/Ingress) controller is installed. Therefore the port may be different but for the purpose of the docs we will use 31924. We will also assume the web app is running in a pod on the openstack k8s cluster and thus use the IP address of the master node: `host-172-16-113-146.nubes.stfc.ac.uk`. When running the app from a local machine you would use `localhost` instead**
 
+
+Shortcuts:
+* [Check web app status](#check-web-app-status)
+* [Submit a job](#submit-a-job)
+* [Get list of jobs](#get-list-of-jobs)
+* [Get the status of a job](#get-the-status-of-a-job)
+* [Get logs for a job](#get-logs-for-a-job)
+* [Delete a job](#delete-a-job)
+* [Output files for a job](#output-files-for-a-job)
+* [Write logs](#write-logs)
+* [Tidy jobs](#tidy-jobs)
+
 ------------
 
 ### Check web app status
