@@ -51,6 +51,8 @@ The `TidyFrequency` value is the number of seconds between automated calls to th
 
 `SecretsDir` is the path of the directory where the secrets files are. On a Kubernetes system deployment this must always match the value of the secrets mount path in `/web_app_deployment/roles/kubectl/templates/deploy_web_app.yml.j2`. When running the web app from a local machine, set this to a directory where files named `access_key` and `secret_key` contain the corresponding key values.
 
+`TempUrlExpirySeconds` is the length of time that temporary URLs are valid for. Temporary URLs give users access to files in storage that they may not have direct access to.
+
 ## Validation rules
 
 Before deploying Piezo you must have a `validation_rules.json` file within `piezo_web_app/PiezoWebApp/`. You will already find here a file called `example_validation_rules.json` that can be renamed and configured.
