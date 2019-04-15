@@ -20,7 +20,8 @@ subsituting the Ip for whatever your cluster IP address is and the URL for the m
 
 Next install Prometheus on your working cluster by first running on the kubernetes master:
 ```
-helm install stable/prometheus-operator --name piezo-monitor --set prometheus.prometheusSpec.routePrefix=/prometheus/ --set prometheus.prometheusSpec.externalUrl=prometheus.piezo.ac.uk:{ingress port}/prometheus/
+helm install stable/prometheus-operator --name piezo-monitor --set prometheus.prometheusSpec.routePrefix=/prometheus/ --set prometheus.prometheusSpec.externalUrl=http://{kubernetes master url}:{ingress-port}/prometheus/
+
 ```
 This will install a prometheus operator than extends the kubernetes api as well as providing the relevant prefix to be configured later to assign ingress rules to. All the pods related to the prometheus operator are then included in the namespace monitoring.
 
