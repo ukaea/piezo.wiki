@@ -47,9 +47,11 @@ The `TidyFrequency` value is the number of seconds between automated calls to th
 
 `S3Endpoint` is the URL of the S3 storage used by the Piezo web app. This should include the protocol and the port (if applicable). For example, when using the Minio instance for system tests this will be `http://172.16.113.201:9000`.
 
+`S3BucketName` is the name of the bucket on `S3Endpoint` that will be used for storing log files and is the default location for output file storage. Note that this should not hinder users from accessing storage elsewhere.
+
 `S3KeysSecret` is the name of the [secret](https://github.com/ukaea/piezo/wiki/Connecting-to-S3-storage) present on the Kubernetes cluster that contains the access and secret key for access to the S3 endpoint.
 
-`SecretsDir` is the path of the directory where the secrets files are. On a Kubernetes system deployment this must always match the value of the secrets mount path in `/web_app_deployment/roles/kubectl/templates/deploy_web_app.yml.j2`. When running the web app from a local machine, set this to a directory where files named `access_key` and `secret_key` contain the corresponding key values.
+`SecretsDir` is the path of the directory where the secrets files are. On a Kubernetes system deployment this must always match the value of the secrets mount path in `/web_app_deployment/deploy_web_app.yml`. When running the web app from a local machine, set this to a directory where files named `access_key` and `secret_key` contain the corresponding key values.
 
 `TempUrlExpirySeconds` is the length of time that temporary URLs are valid for. Temporary URLs give users access to files in storage that they may not have direct access to.
 

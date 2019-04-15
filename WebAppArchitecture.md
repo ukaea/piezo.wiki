@@ -47,4 +47,12 @@ The Spark Job Manifest Populator is explicitly not responsible for checking that
 
 #### Kubernetes Adapter
 
-A thin wrapper around the [Python package for kubernetes](https://github.com/kubernetes-client/python). Wrapping in this way allows unit testing of the Spark Job Service and integration testing of the entire web app.
+A thin wrapper around the [Python package for Kubernetes](https://github.com/kubernetes-client/python). Wrapping in this way allows unit testing of the Spark Job Service and integration testing of the entire web app.
+
+#### Storage Service
+
+Connects the [Spark job service](#spark-job-service) to the [storage adapter](#storage-adapter). The default bucket name is kept here, and any storage business logic that is not implemented in Boto is handled here.
+
+#### Storage Adapter
+
+A thin wrapper around the [Boto client for S3](http://boto.cloudhackers.com/en/latest/). Wrapping in this way allows unit testing of the Spark Job Service and integration testing of the entire web app.
