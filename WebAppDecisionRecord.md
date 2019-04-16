@@ -71,3 +71,18 @@ Any update without restarting the pod would require entirely rebuilding and rest
 Another possible route would be to save the configmap with a new name and edit this in the deployment and using kubectl apply. This would cause a rolling update removing any downtime. However, periodic clean-ups of old configmaps would be required and it would require careful attention to keeping track and updating the correct manifests created during deployment. It would also not get around the issue of logs being lost when the pods are updated as these are currently saved in the pod.
 
 ------------
+
+## Exposing the spark UI instead of the Grafana
+_16 April 2019_
+
+The spark UI provides users with an interactive dashboard for the duration of their spark job. This shows the users the progress through their application and specific metrics for each stage of the job. Grafana provides visualisations of the metrics produced from the Kubernetes cluster and can be used to create custom dashboards for individual spark applications. 
+
+Research into Grafana shows that it can only be made accessible outside of the cluster at `/`. We tried to get around this both directly, by editing the grafana configmap (in particular seting the `root_url` parameter), and indirectly; by using ingress rules on a sub-path and rewriting our targets to `/`. However, all efforts failed to produce success.
+
+Similarly, the spark ui is defaultly produced on `/` and contains automatic redirection that makes it impossible to move. We managed to allow access to a unique UI for each spark application by using a proxy (see here)[https://github.com/aseigneurin/spark-ui-proxy] but even with the proxy we are still restrained to starting all roots at `/`.
+
+As a result we have had to choose whether to expose Grafana or the Spark UIs. The benefits of the spark UI are that it comes ready built with just information specific to a users spark application. It is also provides a better visualisation for the progress of a spark job and has a simpler and easier interface for the user to interact with. On the other-hand, the spark UI is only accessible while a job is running whilst Grafana would remain present indefinitely. Grafana also provides additonal metrics and is particularlly rich for metrics related to resource usage. This information is still accessible via Prometheus but Grafana gives a clearer visualisation. 
+
+Ideally we would use Grafana and the Spark UI together to help users optimise their spark jobs but with our restriction we have chosen the Spark UI as it involves less maintenance, set up and  provides users with a clearer overview of their application that will be useful for all users not just when trying to optimise jobs. 
+
+It is also worth noting that in the future a user may wish to set up a Grafana server external to the kubernetes cluster. This would be accessible directly without the need to go through ingress rules and would bypass the issues mentioned above. 
