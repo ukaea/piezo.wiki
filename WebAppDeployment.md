@@ -35,6 +35,10 @@ Upper-case is required
 
 Use `SYSTEM` for running on your local system and `K8S` for deploying into a pod on a kubernetes cluster
 
+### K8s Url
+
+The `K8sUrl` value should be the url of the Kubernetes master node including the protocol and the ingress port number. e.g. `http://example.cluster.master:9999`. It is used to dynamically set up ingress rules allowing users to have access to the spark ui whilst their applications are running.
+
 ### K8s cluster config file
 
 The `K8sClusterConfigFile` value should point to the location of a kubectl configuration file for the kubernetes cluster where you want to run spark jobs. When using `RunEnvironment = K8S` the cluster configuration is picked up directly from the cluster where it is deployed and thus this value does not need to be set.
