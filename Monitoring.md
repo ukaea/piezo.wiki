@@ -2,7 +2,7 @@
 
 Running spark applications through the Piezo web app extracts a lot of the complexity involved in working with Kubernetes. To allow users to remotely monitor the progress of their applications and receive useful metrics with which they can optimise their applications, we export metrics from the Kubernetes cluster using [Prometheus](https://prometheus.io/) and expose the [spark UI](https://jaceklaskowski.gitbooks.io/mastering-apache-spark/spark-webui.html) for each job. Each can be accessed outside of the Kubernetes cluster via ingress rules.
 
-## Getting started
+### Getting started
 
 Helm is used to install all the necessary components to add monitoring to our spark application. Helm is installed as part of the process of [setting up a Kubernetes cluster](https://github.com/ukaea/piezo/wiki/SettingUpAKubernetesCluster). If for some reason it is not correctly installed follow the instructions [here](https://github.com/helm/helm) to install it.
 
@@ -29,7 +29,7 @@ substituting the IP address for whatever your cluster IP address is and the URL 
 
 ### Prometheus
 
-Prometheus is a monitoring tool that exposes all sorts of metrics relevant to a Kubernetes cluster to its users. For more information please check out the [Prometheus website](https://prometheus.io/) and our basic [Prometheus user guide](https://github.com/ukaea/piezo/wiki/Prometheus)
+Prometheus is a monitoring tool that exposes all sorts of metrics relevant to a Kubernetes cluster to its users. For more information please check out the [Prometheus website](https://prometheus.io/). The documentation provides a good guide for how to use Prometheus to extract the information you want to know  https://prometheus.io/docs/prometheus/latest/querying/basics/.
 
 Install Prometheus through `Helm` by running the following on the Kubernetes master node:
 
@@ -132,7 +132,7 @@ Note by default the service monitor must be in the same namespace as the Prometh
 
 ### Spark UI
 
-An interactive dashboard is created for each spark application run through the Piezo web app. Installation of this is all automated and ingress rules are dynamically created to provide access for users. For information related to using the Spark UI see [here](https://github.com/ukaea/piezo/wiki/SparkUI). As mentioned all processes included in the creation and deletion of the Spark UI are automated. Thus assuming an ingress controller has been correctly set up on the Kubernetes cluster, when a spark job is run the user will be able to access the job's UI via `http://{kubernetes master url}:{ingress-port}/proxy:{job-name}-ui-svc:4040`.
+An interactive dashboard is created for each spark application run through the Piezo web app. Installation of this is all automated and ingress rules are dynamically created to provide access for users. For information related to using the Spark UI see [here](https://jaceklaskowski.gitbooks.io/mastering-apache-spark/spark-webui-jobs.html). As mentioned all processes included in the creation and deletion of the Spark UI are automated. Thus assuming an ingress controller has been correctly set up on the Kubernetes cluster, when a spark job is run the user will be able to access the job's UI via `http://{kubernetes master url}:{ingress-port}/proxy:{job-name}-ui-svc:4040`.
 
 **Note the spark UI is only available for the duration that the spark job is running for.** In the future it may be possible to extend this functionality so that the UI remains available for recently finished spark jobs although at present this appears to be unsupported when running on a Kubernetes cluster.
 
