@@ -162,7 +162,7 @@ spec:
              servicePort: service
            path: /
 ```
-Then running `kubectl apply -f grafana-ingress.yml` would open up ingress to users on `http://{kubernetes master url}:{ingress-port}` however, **doing so would prevent access to any spark ui dashboards for the future**
+Then running `kubectl apply -f grafana-ingress.yml` would open up ingress to users on `http://{kubernetes master url}:{ingress-port}` however, **doing so would prevent access to any spark UI dashboards for the future.**
 
 This process can be reversed by running `kubectl delete ingress grafana-ingress`. Note this process all involves kubectl control of the Kubernetes cluster which general users will not have.
 
