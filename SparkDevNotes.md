@@ -16,7 +16,7 @@ Executor instances must be specified as an `integer`
 
 ## Log files
 
-Logging for spark applications is performed using `Log4j 2`. By default the default parameters are used. It is possible to configure these either through a configmap or by setting the paramters individually as part of the manifest submitted to the spark operator for each job. A template file of the default parameters currently being used by spark can be found [here](https://github.com/apache/spark/blob/master/conf/log4j.properties.template).
+Logging for spark applications is performed using [Log4j 2](https://logging.apache.org/log4j/2.x/manual/index.html). By default the default parameters are used. It is possible to configure these either through a configmap or by setting the paramters individually as part of the manifest submitted to the spark operator for each job. A template file of the default parameters currently being used by spark can be found [here](https://github.com/apache/spark/blob/master/conf/log4j.properties.template).
 
 Log files of long-running pods can be very log, and so requesting them via `kubectl` in console can be inefficient. To only return the most recent lines, use the tail argument. For example,
 
