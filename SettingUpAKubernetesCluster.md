@@ -22,6 +22,8 @@ This creates 3 Virtual Machines (VMs) running [CentOS](https://www.centos.org/) 
 
 These machines are provisioned via [Ansible](https://www.ansible.com/) and then connected via [Weave](https://www.weave.works/docs/net/latest/overview/) to produce a running Kubernetes cluster.
 
+[Helm](https://helm.sh/) is also installed onto the Kubernetes master. This is a package manager for Kubernetes clusters.
+
 To confirm that the cluster is fully connected, SSH into the master VM and ask Kubelet for the cluster status:
 ```
 vagrant ssh master-k8s
@@ -41,7 +43,7 @@ Nodes may take a few minutes to become ready (their status will show as `NotRead
 
 ## Configure for spark applications
 
-To configure our kubernetes cluster to run spark applications we will use helm to install a spark-operator.
+To configure our Kubernetes cluster to run spark applications we will use helm to install a spark-operator.
 
 From within your `master-k8s` VM navigate to `~/code` and run:
 ```
@@ -52,6 +54,8 @@ To check the installation was completed successfully run `kubectl get pods --all
 
 The cluster can be configured further to allow extraction of metrics about the cluster and from spark applications by following the instructions in [monitoring](https://github.com/ukaea/piezo/wiki/Monitoring).
 
-Note certain jobs will require setting up a local docker registry which can be achieved by following the instructions in [Setting up a docker registory](https://github.com/ukaea/piezo/wiki/Harbor)
+Note certain jobs will require setting up a local docker registry which can be achieved by following the instructions in [Setting up a docker registory](https://github.com/ukaea/piezo/wiki/Harbor).
+
+Before deploying the web app you will also be required to install a ingress controller on the Kubernetes master. The process for doing this can be found [here](https://github.com/ukaea/piezo/wiki/Monitoring).
 
 When done with the cluster run `logout` to exit the VM. To stop the machines run `vagrant halt`, to destroy the machines `vagrant destroy`.

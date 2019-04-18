@@ -25,13 +25,13 @@ Open `piezo_web_app/requirements.txt`. A warning box should appear near the top 
 
 ## Setting up a kubernetes cluster and VM to use docker on
 
-**If you already have access to a kubernetes cluster to run your spark jobs on then skip this step.**
+**If you already have access to a Kubernetes cluster to run your spark jobs on then skip this step but ensure it is provisioned in the same way.**
 
-Running Piezo web app locally will require setting up a local kubernetes cluster to run your spark jobs on. To set this up follow the instructions [here](https://github.com/ukaea/piezo/wiki/SettingUpAKubernetesCluster). 
+Running Piezo web app locally will require setting up a local Kubernetes cluster to run your spark jobs on. To set this up follow the instructions [here](https://github.com/ukaea/piezo/wiki/SettingUpAKubernetesCluster).
 
-**Note you will need to follow the link to the instructions to set up a local [harbor registry](https://github.com/ukaea/piezo/wiki/HarborQuickStartDevelopment) too**
+**Note you will need to follow the link to the instructions to set up a local [Harbor registry](https://github.com/ukaea/piezo/wiki/HarborQuickStartDevelopment) too**
 
-The vagrant file used to lauch the K8s cluster also launches a minio server on the master node that can be used as s3 storage during development.
+The vagrant file used to launch the K8s cluster also launches a Minio server on the master node that can be used as s3 storage during development.
 
 The Minio server should boot up when the VM is first created, but may need restarting on subsequent boots of the VM.
 Check the status of the Minio server with `systemctl status minio`: if it is down then the message returned will include `Active: failed`. To restart it, use the command `sudo systemctl start minio`.
@@ -41,7 +41,7 @@ The access key for the server is `AKIAIOSFODNN7EXAMPLE` and the secret key is `w
 
 ## Getting the kubectl configuration file
 
-Once your kubernetes cluster is running `vagrant ssh master-k8s` to log into the master node. From here run `sudo cp /etc/kubernetes/admin.conf ~/code/` to copy the configuration file to the synced folder.
+Once your Kubernetes cluster is running `vagrant ssh master-k8s` to log into the master node. From here run `sudo cp /etc/kubernetes/admin.conf ~/code/` to copy the configuration file to the synced folder.
 
 From your local machine, run `cp /path/to/piezo/code/admin.conf C:/Users/{username}/.kube/config` overwriting any file already present. This will configure kubectl to control your kubernetes cluster from your local machine.
 
