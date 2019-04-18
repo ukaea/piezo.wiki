@@ -1,6 +1,6 @@
 # Monitoring
 
-Running spark applications through the Piezo web app extracts a lot of the complexity involved in working with Kubernetes. To allow users to remotely monitor the progress of their applications and receive useful metrics with which they can optimise their applications, we export metrics from the Kubernetes cluster using [Prometheus](https://prometheus.io/) and expose the [spark UI](https://jaceklaskowski.gitbooks.io/mastering-apache-spark/spark-webui.html) for each job. Each can be accessed outside of the Kubernetes cluster via ingress rules.
+Running spark applications through the Piezo web app extracts a lot of the complexity involved in working with Kubernetes. To allow users to remotely monitor the progress of their applications and receive useful metrics with which they can optimise their applications, we export metrics from the Kubernetes cluster using [Prometheus](https://prometheus.io/) and expose the [spark UI](https://jaceklaskowski.gitbooks.io/mastering-apache-spark/spark-webui.html) for each job. Each can be accessed outside of the Kubernetes cluster via ingress rules. Using the information gathered from these sources a user should then be able to optimise their spark application. A guide to doing this can be found [here](https://spark.apache.org/docs/latest/tuning.html).
 
 ### Getting started
 
