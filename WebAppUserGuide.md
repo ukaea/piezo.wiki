@@ -1,5 +1,17 @@
 # Web App User Guide
 
+## Developing job scripts
+
+### Job arguments
+
+Job arguments may be provided when the [submitjob](#submit-a-job) handler is called. These will be passed to the job upon submission, in the order that they are given to the handler.
+
+However, an additional argument is always passed to the job: the storage location for job output. This argument is the _first_ argument passed to the job, and so any arguments supplied by the user will have their index increased by one.
+
+Users without direct access to the storage bucket are able to access the log and output files of a job by using the [outputfiles](#output-files-for-a-job) handler.
+
+------------
+
 ## Requests
 
 **The port used to connect to Piezo is determined when the [ingress](https://github.com/ukaea/piezo/wiki/Ingress) controller is installed. Therefore the port may be different but for the purpose of the docs we will use 31924. We will also assume the web app is running in a pod on the openstack k8s cluster and thus use the IP address of the master node: `host-172-16-113-146.nubes.stfc.ac.uk`. When running the app from a local machine you would use `localhost` instead**
@@ -46,7 +58,7 @@ The following arguments are optional. If unspecified then their default value wi
 
 |Argument|Description|Minimum|Maximum|Default|
 |---|---|---|---|---|
-|"arguments"|An array of the arguments to be passed to the spark application (in the order to be accepted)|N/A|N/A|N/A|
+|"arguments"|An array of the arguments to be passed to the spark application (in the order to be accepted) [[SEE HERE]](#job-arguments)|N/A|N/A|N/A|
 |"driver_cores"|The number of cores requested by the spark driver pod (must be multiple of 0.1)|"0.1"|"1"|"0.1"|
 |"driver_core_limit"|The maximum number of core the driver pod can use (must be multiple of 0.1)|"0.2"|"1.2"|"0.2"|
 |"driver_memory"|The memory available to the spark driver pod (megabytes)|"512m"|"2048m"|"512m"|
