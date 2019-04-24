@@ -131,7 +131,11 @@ sudo docker login host-172-16-113-64.nubes.stfc.ac.uk
 ```
 Note that pushing the image may fail if you do not login as `sudo`.
 
-Navigate to `web_app_deployment` and run `ansible-playbook deploy_we_app.yml`. If the URL of the Harbor instance and/or of the Kubernetes cluster have changed, then these will need updating in `web_app_deployment/deploy_web_app.yml` first.
+Navigate to `web_app_deployment` and run 
+
+```ansible-playbook deploy_we_app.yml```
+
+ If the URL of the Harbor instance and/or of the Kubernetes cluster have changed, then these will need updating in `web_app_deployment/deploy_web_app.yml` first.
 
 Note that problems with the Harbor instance may cause this step to fail: see [Harbor Troubleshooting](HarborTroubleshooting).
 
