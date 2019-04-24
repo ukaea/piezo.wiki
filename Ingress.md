@@ -8,6 +8,8 @@ Ingress rules are passed to the Ingress controller as a YAML file. Example files
 
 
 
-## Exposing the spark-ui
+## Setting up ingress rules
 
-When a spark job is running a node-port service is created opening up access to the spark ui. To view this from outside the cluster it is needed to dynamically create an ingress rule to expose this service. The spark operator should take care of this by using the `ingress-url-format` option when installing with helm but this does not seem to work. It is also possible to port forward directly into the driver pod but this is impractical for out purpose. 
+By using the Piezo web app deployment script as outlined [here](https://github.com/ukaea/piezo/wiki/WebAppDeployment) ingress rules are automatically set up to accommodate communications with the web app. In addition, rules are set up to expose Prometheus on `/prometheus` where users can find metrics relating to their job and the Kubernetes cluster. 
+
+Finally when jobs are run through the Piezo web app, ingress rules are dynamically created to allow access for users to the spark UI for their job. This gives them a way to monitor the progress of their job and observe what is happening within the cluster. The URL to access the spark UI is returned to a user when they submit a job.
