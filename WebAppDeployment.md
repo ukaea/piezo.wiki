@@ -134,7 +134,7 @@ Note that pushing the image may fail if you do not login as `sudo`.
 Navigate to `web_app_deployment` and run 
 
 ```
-ansible-playbook deploy_we_app.yml
+ansible-playbook deploy_web_app.yml
 ```
 
  If the URL of the Harbor instance and/or of the Kubernetes cluster have changed, then these will need updating in `web_app_deployment/deploy_web_app.yml` first.
