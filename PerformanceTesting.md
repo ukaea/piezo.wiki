@@ -28,7 +28,7 @@ Spark performance testing: https://github.com/databricks/spark-perf
 
 ### Job lifecycle
 
-There are four main stages during the lifecycle of a Spark job on Piezo, starting with job submission by the user (call to the `submitjob` handler) to when the job is deleted (typically via an automated call to the `tidyjobs` handler).
+There are five main stages during the lifecycle of a Spark job on Piezo, starting with job submission by the user (call to the `submitjob` handler) to when the job is deleted (typically via an automated call to the `tidyjobs` handler).
 
 ![Job submission timeline](images/JobSubmissionTimeline.png)
 
@@ -41,6 +41,8 @@ The duration of the **Spark spinning up** stage will typically depend on
 The duration of the **Job running** stage mostly depends on the script submitted, but performance may be optimised by
 * adjusting the degree of parallelisation through the users settings (in the request body) on the executor nodes (`executors`, `executor_cores` and `executor_memory`) within the limits (and defaults) set in `validation_rules.json` by the administrator
 * sensible coding practice
+
+The **Spark spinning down** and **Awaiting deletion** stages are of little interest.
 
 
 ### PySpark
