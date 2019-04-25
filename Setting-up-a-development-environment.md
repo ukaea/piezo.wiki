@@ -41,9 +41,9 @@ The access key for the server is `AKIAIOSFODNN7EXAMPLE` and the secret key is `w
 
 ## Getting the kubectl configuration file
 
-Once your Kubernetes cluster is running `vagrant ssh master-k8s` to log into the master node. From here run `sudo cp /etc/kubernetes/admin.conf ~/code/` to copy the configuration file to the synced folder.
+Once your Kubernetes cluster is running `vagrant ssh master-k8s` to log into the master node. From here run `sudo cp /etc/kubernetes/admin.conf /vagrant/` to copy the configuration file to the synced folder.
 
-From your local machine, run `cp /path/to/piezo/code/admin.conf C:/Users/{username}/.kube/config` overwriting any file already present. This will configure kubectl to control your kubernetes cluster from your local machine.
+From your local machine, run `cp /path/to/piezo/admin.conf C:/Users/{username}/.kube/config` overwriting any file already present. This will configure kubectl to control your kubernetes cluster from your local machine.
 
 ## Set up a secret containing minio keys
 
