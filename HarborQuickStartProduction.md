@@ -2,7 +2,7 @@
 
 ## Before deployment
 
-Once you have chosen a DNS for this service, change the value of `hostname` in `code/harbor-deployment/harbor-deployment.yml` to this DNS (it is currently `172.28.128.170` for development deployment). Also set `generate_ssl` to `false`.
+Once you have chosen a DNS for this service, change the value of `hostname` in `harbor-deployment/harbor-deployment.yml` to this DNS (it is currently `172.28.128.170` for development deployment). Also set `generate_ssl` to `false`.
 
 [Add the SSL certificates](HarborSetupCertificates)
 
@@ -14,9 +14,9 @@ Once you have chosen a DNS for this service, change the value of `hostname` in `
 
 ## Deployment
 
-Deploy from a local machine with [Ansible](https://www.ansible.com) installed (Windows users may wish to create a Linux VM for this). Set up SSH keys on the server to allow remote provisioning from your ansible machine. Set up an [Ansible inventory](https://docs.ansible.com/ansible/latest/user_guide/intro_inventory.html) for the server (if you this already exists and includes more than the Harbor server, you may will to change the value of `hosts` on `code/harbor-deployment/harbor-deployment.yml`).
+Deploy from a local machine with [Ansible](https://www.ansible.com) installed (Windows users may wish to create a Linux VM for this). Set up SSH keys on the server to allow remote provisioning from your ansible machine. Set up an [Ansible inventory](https://docs.ansible.com/ansible/latest/user_guide/intro_inventory.html) for the server (if you this already exists and includes more than the Harbor server, you may will to change the value of `hosts` on `harbor-deployment/harbor-deployment.yml`).
 
-In a console, navigate to the `code/harbor-deployment` directory and run the command `ansible-playbook harbor-deployment.yml`.
+In a console, navigate to the `harbor-deployment` directory and run the command `ansible-playbook harbor-deployment.yml`.
 
 ## After deployment
 
