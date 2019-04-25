@@ -49,7 +49,7 @@ Required arguments must be provided by the user and an error will be returned if
 |---|---|
 |"name"|Your name for the spark application you are running. This can be composed of lowercase letters (`a`-`z`), digits (`0`-`9`), dots (`.`) and hyphens (`-`). Each dot and hyphen must be surrounded by a letter or digit. The maximum name length is 29 characters. The first character must be a letter.|
 |"path_to_main_app_file"|The path to the location of your main spark application file|
-|"language"|The language which your spark application is written in. Must be either "Python" or "Scala"|
+|"language"|The language which your spark application is written in. Must be either "Python" or "Scala" (case sensitive).|
 |"python_version"|The version of python your spark application is run in. Must be either '2' or '3'. **Note invalid argument if language is not Python**|
 |"main_class"|The path to the main class for your Scala spark application **Note invalid argument if language is not Scala**|
 
