@@ -48,10 +48,15 @@ The `TidyFrequency` value is the number of seconds between automated calls to th
 
 `TempUrlExpirySeconds` is the length of time that temporary URLs are valid for. Temporary URLs give users access to files in storage that they may not have direct access to.
 
+### Important step before first deployment
+
 The web app will read the configuration in the form of a [configmap](https://kubernetes.io/docs/tasks/configure-pod-container/configure-pod-configmap/). Before deploying the app you will need to put this configmap onto the kubernetes cluster by running:
 ```
 kubectl create configmap piezo-web-app-config --from-file=configuration.ini
 ```
+
+### Updating the configuration
+
 Once the web app is running you can update the configuration without rebuilding the whole web app. Simply edit and save your configuration.ini file and run:
 ```
 sh update_configs.sh
