@@ -48,6 +48,16 @@ The `TidyFrequency` value is the number of seconds between automated calls to th
 
 `TempUrlExpirySeconds` is the length of time that temporary URLs are valid for. Temporary URLs give users access to files in storage that they may not have direct access to.
 
+The web app will read the configuration in the form of a [configmap](https://kubernetes.io/docs/tasks/configure-pod-container/configure-pod-configmap/). Before deploying the app you will need to put this configmap onto the kubernetes cluster by running:
+```
+kubectl create configmap piezo-web-app-config --from-file=configuration.ini
+```
+Once the web app is running you can update the configuration without rebuilding the whole web app. Simply edit and save your configuration.ini file and run:
+```
+sh update_configs.sh
+```
+**Note: The above steps must be run from the PiezoWebApp directory.**
+
 ## Validation rules
 
 Before deploying Piezo you must have a `validation_rules.json` file within `piezo_web_app/PiezoWebApp/`. You will already find here a file called `example_validation_rules.json` that can be renamed and configured.
@@ -73,7 +83,7 @@ kubectl create configmap validation-rules --from-file=validation_rules.json
 
 Once the web app is running you can update the validation rules without rebuilding the whole web app. Simply edit and save your validation_rules.json file and run:
 ```
-sh update_validation_rules.sh
+sh update_configs.sh
 ```
 **Note: The above steps must be run from the PiezoWebApp directory.**
 
