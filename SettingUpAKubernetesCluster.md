@@ -45,7 +45,7 @@ Nodes may take a few minutes to become ready (their status will show as `NotRead
 
 To configure our Kubernetes cluster to run spark applications we will use helm to install a spark-operator.
 
-From within your `master-k8s` VM navigate to `~/code` and run:
+From within your `master-k8s` VM navigate to `~/Kubernetes` and run:
 ```
 ./install_spark_operator.sh
 ```
