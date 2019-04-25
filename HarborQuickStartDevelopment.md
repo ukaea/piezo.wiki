@@ -10,7 +10,7 @@ Note that you must have Vagrant and VirtualBox installed.
 
 ## Deployment
 
-In a console on your local machine, navigate to the `code/harbor-deployment` directory and run
+In a console on your local machine, navigate to the `harbor-deployment` directory and run
 ```
 vagrant up
 ```
