@@ -14,6 +14,13 @@ Cores
 
 Executor instances must be specified as an `integer`
 
+
+## Customising spark applications
+
+In addition to the current parameters available when running a spark application through the Piezo web app there are a few extensions that may be considered in the future. For example, users may want a volume mount for there spark job that extends the resources available when running their jobs. This can be performed by using a Kubernetes persistent volume, an example of the manifests needed for this are shown in the `examples` directory. 
+
+Other examples provided show basic manifests for setting up new ingress rules and adding new secrets to the Kubernetes cluster. Note changes to the web app would also be required to support utilisation of these features if they are added to the Kubernetes cluster.
+
 ## Log files
 
 Logging for spark applications is performed using [Log4j 2](https://logging.apache.org/log4j/2.x/manual/index.html). By default the default parameters are used. It is possible to configure these either through a configmap or by setting the paramters individually as part of the manifest submitted to the spark operator for each job. A template file of the default parameters currently being used by spark can be found [here](https://github.com/apache/spark/blob/master/conf/log4j.properties.template).
