@@ -5,7 +5,7 @@ The Ingress controller controls external access to pods in the Kubernetes cluste
 ```
 helm install stable/nginx-ingress --set controller.service.nodePorts.http=31924 --set controller.priorityClassName=piezo-essential --set defaultBackend.priorityClassName=piezo-essential
 ```
-**Note this requires the `piezo-essential` priority class to be present on the cluster. ([see here](https://github.com/ukaea/piezo/wiki/SettingUpAKubernetesCluster))
+**Note this requires the `piezo-essential` priority class to be present on the cluster. ([see here](https://github.com/ukaea/piezo/wiki/SettingUpAKubernetesCluster))**
 
 Click [here](https://kubernetes.io/docs/concepts/services-networking/ingress/) for a link to the official documentation.
 
