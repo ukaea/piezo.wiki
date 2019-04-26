@@ -11,8 +11,9 @@ Ingress is needed to provide access to parts of a Kubernetes cluster from extern
 
 To install the ingress controller run the following from the Kubernetes master node:
 ```
-helm install stable/nginx-ingress
+helm install stable/nginx-ingress  --set controller.priorityClassName=piezo-essential --set defaultBackend.priorityClassName=piezo-essential
 ```
+**Note the priority class `piezo-essential` must first be present on the cluster. See [here](https://github.com/ukaea/piezo/wiki/SettingUpAKubernetesCluster#add-priority-class) for instructions**
 
 Once installed check the port on which ingress is exposed on a note this down. (I will refer to this as {ingress port}). The easiest way to do this is to run `kubectl get svc` and find the ingress controller. This should look something like this:
 ```
@@ -34,8 +35,9 @@ Prometheus is a monitoring tool that exposes all sorts of metrics relevant to a 
 Install Prometheus through `Helm` by running the following on the Kubernetes master node:
 
 ```
-helm install stable/prometheus-operator --name piezo-monitor --set prometheus.prometheusSpec.routePrefix=/prometheus/ --set prometheus.prometheusSpec.externalUrl=http://{kubernetes master url}:{ingress-port}/prometheus/
+helm install stable/prometheus-operator --name piezo-monitor --set prometheus.prometheusSpec.routePrefix=/prometheus/ --set prometheus.prometheusSpec.externalUrl=http://{kubernetes master url}:{ingress-port}/prometheus/ --set prometheusOperator.priorityClassName=piezo-essential
 ```
+**Note this also requires the `piezo-essential` priority class to be present on the cluster. See [here](https://github.com/ukaea/piezo/wiki/SettingUpAKubernetesCluster#add-priority-class) for instructions.**
 
 This sets up Prometheus monitoring on the cluster and creates a dashboard where all the metrics are brought together. Note we set the route prefix and external Url properties, this specifies on what route we want to be able to access the Prometheus dashboard. By default this would be on `/` but we have moved it to `/prometheus/` so as to support other services. At this stage Prometheus will be monitoring the cluster but we will be unable to access the dashboard as there is no ingress rule allowing external access to the route where the dashboard is exposed. An ingress rule to allow the required access is formed as part of the deployment script for the Piezo web app. To apply the ingress rule manually save the following to a file named `prometheus_ingress.yml`:
 ```
