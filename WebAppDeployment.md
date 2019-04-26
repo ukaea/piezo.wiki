@@ -94,6 +94,13 @@ sh update_configs.sh
 ```
 **Note: The above steps must be run from the PiezoWebApp directory.**
 
+## Create the priority class
+
+The web app runs in a `piezo-essential` priority class giving it a more protected status on the kubernetes cluster in times of resources stress. This priority class must be on the cluster before the web app can be deployed. This can be achieved by navigating to `Kubernetes` directory and running:
+```
+kubectl create -f piezo-priority-class.yaml
+```
+
 ## Building a docker image
 
 Before deploying the web app you need to build a docker image that will be run in each of the spark jobs. This is the image that will run in the spark driver and executor pods and contains all the relevant requirements to run spark jobs.
