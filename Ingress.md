@@ -4,7 +4,7 @@ The Ingress controller controls external access to pods in the Kubernetes cluste
 
 Click [here](https://kubernetes.io/docs/concepts/services-networking/ingress/) for a link to the official documentation.
 
-Ingress rules are passed to the Ingress controller as a YAML file. Example files and a script for passing them can be found in `piezo/code/ingress/`.
+Ingress rules are passed to the Ingress controller as a YAML file. Example files and a script for passing them can be found in `piezo/examples/ingress/`.
 
 
 
