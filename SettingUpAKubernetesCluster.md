@@ -47,7 +47,7 @@ We use a [priority class](https://kubernetes.io/docs/concepts/configuration/pod-
 kubectl create -f piezo-priority-class.yaml
 ```
 
-The priority class is currently referenced for the deployment of the Piezo web app (see [deployment scripts](https://github.com/ukaea/piezo/blob/master/web_app_deployment/roles/kubectl/templates/deploy_web_app.yml.j2)), as well as for the [ingress controller]( and prometheus operator. 
+The priority class is currently referenced for the deployment of the Piezo web app (see [deployment scripts](https://github.com/ukaea/piezo/blob/master/web_app_deployment/roles/kubectl/templates/deploy_web_app.yml.j2)), as well as for the [ingress controller](https://github.com/ukaea/piezo/wiki/Ingress#ingress-controller) and [prometheus operator](https://github.com/ukaea/piezo/wiki/Monitoring#prometheus). 
 
 
 ## Configure for spark applications
