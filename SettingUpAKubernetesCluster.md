@@ -40,6 +40,15 @@ node2-k8s    Ready    <none>   1h    v1.13.2
 
 Nodes may take a few minutes to become ready (their status will show as `NotReady` before then) so you may need to wait a little while after first booting up the system.
 
+## Add priority class
+
+We use a [priority class](https://kubernetes.io/docs/concepts/configuration/pod-priority-preemption/) to protect core `piezo` components so that under high resource pressures they are the last to go down. By using this it means Kubernetes will kill other less important pods before the core infrastructure pods in situations where the system starts to break down. To create this priority class navigate to `/Kubernetes/` and run:
+```
+kubectl create -f piezo-priority-class.yaml
+```
+
+The priority class is currently referenced for the deployment of the Piezo web app (see [deployment scripts](https://github.com/ukaea/piezo/blob/master/web_app_deployment/roles/kubectl/templates/deploy_web_app.yml.j2)), as well as for the [ingress controller]( and prometheus operator. 
+
 
 ## Configure for spark applications
 
