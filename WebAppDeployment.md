@@ -36,6 +36,8 @@ The `K8sClusterConfigFile` value should point to the location of a kubectl confi
 
 The `TidyFrequency` value is the number of seconds between automated calls to the `tidyjobs` handler. Thus this is the maximum time possible between a job completing and being deleted after its logs have been written to storage. Note the `tidyjobs` handler can still be called manually between automated calls.
 
+Note that tidying jobs frequently can enhance overall system performance: Spark UI pods take up cluster resources, and continue running after a Spark job has completed. These Spark UI pods are deleted as part of tidying, freeing up resources for other processes.
+
 ### Storage
 
 `S3Endpoint` is the URL of the S3 storage used by the Piezo web app. This should include the protocol and the port (if applicable). For example, when using the Minio instance for system tests this will be `http://172.16.113.201:9000`.
