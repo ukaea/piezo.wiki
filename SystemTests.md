@@ -47,6 +47,12 @@ Navigate back to this directory, then run the Ansible playbook to install all th
 ansible-playbook --inventory=hosts playbook.yml
 ```
 
+## Deploy Piezo
+
+Deploy Piezo onto the Kubernetes cluster as for production ([link](https://github.com/ukaea/piezo/wiki/WebAppDeployment#deploying-on-openstack-kubernetes-cluster)).
+
+We recommend setting a higher value of `TidyFrequency` during testing than during production ([link](https://github.com/ukaea/piezo/wiki/WebAppDeployment#tidy-frequency)).
+
 ## Running system tests
 
 SSH into the VM and navigate to `/home/robot/`.
