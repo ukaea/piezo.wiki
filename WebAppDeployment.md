@@ -36,7 +36,9 @@ The `K8sClusterConfigFile` value should point to the location of a kubectl confi
 
 The `TidyFrequency` value is the number of seconds between automated calls to the `tidyjobs` handler. Thus this is the maximum time possible between a job completing and being deleted after its logs have been written to storage. Note the `tidyjobs` handler can still be called manually between automated calls.
 
-Note that tidying jobs frequently can enhance overall system performance: Spark UI pods take up cluster resources, and continue running after a Spark job has completed. These Spark UI pods are deleted as part of tidying, freeing up resources for other processes.
+Note that tidying jobs frequently can enhance overall system performance: Spark UI pods take up cluster resources, and continue running after a Spark job has completed. These Spark UI pods are deleted as part of tidying, freeing up resources for other processes. We therefore recommend a `TidyFrequency` of 10 during production.
+
+However, automated tidying can interfere with the System and Performance Tests and so we recommend a value of 600 when running these.
 
 ### Storage
 
