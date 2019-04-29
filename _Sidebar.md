@@ -24,4 +24,5 @@
   - [Architecture](WebAppArchitecture)
   - [Decision record](WebAppDecisionRecord)
   - [Deployment guide](WebAppDeployment)
+  - [Logging](Logging)
   - [User guide](WebAppUserGuide)
