@@ -9,5 +9,5 @@ We could write our logs periodically to the storage backend. This would produce 
 
 Kubernetes supports use of logging agents that exposes logs and pushes them to the logging backend. This can be done either directly through installing the logging agent on each node or by using a sidecar container with a logging agent configured specifically to the application's pod. 
 
-The [Kubernetes documentation](https://kubernetes.io/docs/concepts/cluster-administration/logging/#sidecar-container-with-a-logging-agent) for setting this up is pretty good and provides examples for each of the above scenarios.  [Elasticsearch](https://www.elastic.co/) would be the recommended logging agent to use. By implementing this it would be possible to expose a dashboard of logs to the users.
+The [Kubernetes documentation](https://kubernetes.io/docs/concepts/cluster-administration/logging/#sidecar-container-with-a-logging-agent) for setting this up is pretty good and provides examples for each of the above scenarios.  [Elasticsearch](https://www.elastic.co/) and [stackdriver](https://cloud.google.com/stackdriver/) come packaged with Kubernetes to configure for logging. Both of them use [fluentd](https://www.fluentd.org/) as a logging agent. By implementing this route, it would be possible to expose a dashboard of logs to the users. 
 
