@@ -11,3 +11,6 @@ Kubernetes supports use of logging agents that exposes logs and pushes them to t
 
 The [Kubernetes documentation](https://kubernetes.io/docs/concepts/cluster-administration/logging/#sidecar-container-with-a-logging-agent) for setting this up is pretty good and provides examples for each of the above scenarios.  [Elasticsearch](https://www.elastic.co/) and [stackdriver](https://cloud.google.com/stackdriver/) come packaged with Kubernetes to configure for logging. Both of them use [fluentd](https://www.fluentd.org/) as a logging agent. By implementing this route, it would be possible to expose a dashboard of logs to the users. 
 
+## Combined route
+
+An ideal scenario would be to implement both of the above methods. By pushing the logs to S3 you would be creating a reliable backup of stored logs that are accessible at anytime and can easily be searched and archived. On the other-hand, by using a logging agent we would be able to provide up to date logs with and easy to use interface that users could interact for. Both would perform the overall goal of making the applications logs useful to a user and would provide benefits to the system.
