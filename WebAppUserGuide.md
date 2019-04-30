@@ -14,7 +14,7 @@ Users without direct access to the storage bucket are able to access the log and
 
 ## Requests
 
-**The port used to connect to Piezo is determined when the [ingress](https://github.com/ukaea/piezo/wiki/Ingress) controller is installed. Therefore the port may be different but for the purpose of the docs we will use 31924. We will also assume the web app is running in a pod on the openstack k8s cluster and thus use the IP address of the master node: `host-172-16-113-146.nubes.stfc.ac.uk`. When running the app from a local machine you would use `localhost` instead**
+**The port used to connect to Piezo is determined when the [ingress](https://github.com/ukaea/piezo/wiki/Ingress) controller is installed. Therefore the port may be different but for the purpose of the docs we will use 31856. We will also assume the web app is running in a pod on the openstack k8s cluster and thus use the IP address of the master node: `host-172-16-113-146.nubes.stfc.ac.uk`. When running the app from a local machine you would use `localhost` instead**
 
 
 Shortcuts:
@@ -32,13 +32,13 @@ Shortcuts:
 
 ### Check web app status
 
-To check the status of the web app send a GET request to the heartbeat handler. I.e `http://host-172-16-113-146.nubes.stfc.ac.uk:31924/piezo/`
+To check the status of the web app send a GET request to the heartbeat handler. I.e `http://host-172-16-113-146.nubes.stfc.ac.uk:31856/piezo/`
 
 ------------
 
 ### Submit a job
 
-Use POST requests to the `submitjob` handler (`http://host-172-16-113-146.nubes.stfc.ac.uk:31924/piezo/submitjob`) to run spark jobs through Piezo. The body of the request is used to define the spark application. The body is formatted in JSON and takes the following arguments.
+Use POST requests to the `submitjob` handler (`http://host-172-16-113-146.nubes.stfc.ac.uk:31856/piezo/submitjob`) to run spark jobs through Piezo. The body of the request is used to define the spark application. The body is formatted in JSON and takes the following arguments.
 
 **Note all arguments must be passed in as strings**
 
@@ -74,7 +74,7 @@ Note supplying additional arguments to those specified above will return an erro
 
 ### Get list of jobs
 
-Use a Get request to the `getjobs` handler (`http://host-172-16-113-146.nubes.stfc.ac.uk:31924/piezo/getjobs`) to get the list and status all spark job present on the kubernetes cluster running piezo. This request takes a body formatted as a JSON. To return all spark applications then leave the JSON body empty `{}`. You can also filter the list of applications by the label assigned to them when they were submitted (if this was used: value of the optional `label` argument when submitting a job). To do this your body should be:
+Use a Get request to the `getjobs` handler (`http://host-172-16-113-146.nubes.stfc.ac.uk:31856/piezo/getjobs`) to get the list and status all spark job present on the kubernetes cluster running piezo. This request takes a body formatted as a JSON. To return all spark applications then leave the JSON body empty `{}`. You can also filter the list of applications by the label assigned to them when they were submitted (if this was used: value of the optional `label` argument when submitting a job). To do this your body should be:
 ```
 {'label': '<value of label used>'}
 ```
@@ -83,7 +83,7 @@ Use a Get request to the `getjobs` handler (`http://host-172-16-113-146.nubes.st
 
 ### Get the status of a job
 
-Use a Get request to the `jobstatus` handler (`http://host-172-16-113-146.nubes.stfc.ac.uk:31924/piezo/jobstatus`) to get the status of a spark job run through Piezo. The body of the request is used to specify the spark application. The body is formatted in JSON and takes the following argument:
+Use a Get request to the `jobstatus` handler (`http://host-172-16-113-146.nubes.stfc.ac.uk:31856/piezo/jobstatus`) to get the status of a spark job run through Piezo. The body of the request is used to specify the spark application. The body is formatted in JSON and takes the following argument:
 
 * `job_name` - The name of the spark application you are checking
 
@@ -91,7 +91,7 @@ Use a Get request to the `jobstatus` handler (`http://host-172-16-113-146.nubes.
 
 ### Get logs for a job
 
-Use GET requests to the `getlogs` handler (`http://host-172-16-113-146.nubes.stfc.ac.uk:31924/piezo/getlogs`) to get logs from spark jobs run through Piezo. The body of the request is used to specify the spark application. The body is formatted in JSON and takes the following argument:
+Use GET requests to the `getlogs` handler (`http://host-172-16-113-146.nubes.stfc.ac.uk:31856/piezo/getlogs`) to get logs from spark jobs run through Piezo. The body of the request is used to specify the spark application. The body is formatted in JSON and takes the following argument:
 
 * `job_name` - The name of the spark application you are checking
 
@@ -99,7 +99,7 @@ Use GET requests to the `getlogs` handler (`http://host-172-16-113-146.nubes.stf
 
 ### Delete a job
 
-Use DELETE requests to the `deletejob` handler (`http://host-172-16-113-146.nubes.stfc.ac.uk:31924/piezo/deletejob`) to delete a spark job run through Piezo. The body of the request is used to specify the spark application. The body is formatted in JSON and takes the following argument.
+Use DELETE requests to the `deletejob` handler (`http://host-172-16-113-146.nubes.stfc.ac.uk:31856/piezo/deletejob`) to delete a spark job run through Piezo. The body of the request is used to specify the spark application. The body is formatted in JSON and takes the following argument.
 
 * `job_name` - The name of the spark application you are deleting
 
@@ -110,7 +110,7 @@ Use DELETE requests to the `deletejob` handler (`http://host-172-16-113-146.nube
 Output files for a job are written to storage in a bucket that users may not have direct access to.
 Log files are also written to storage, either manually by calling the [Write Logs](#write-logs) handler or the [Tidy Jobs](#tidy-jobs) handler, or automatically a short time after completion/failure.
 
-Use a GET request to the `outputfiles` handler (`http://host-172-16-113-146.nubes.stfc.ac.uk:31924/piezo/outputfiles`) to get a list of files output by a job run through Piezo.
+Use a GET request to the `outputfiles` handler (`http://host-172-16-113-146.nubes.stfc.ac.uk:31856/piezo/outputfiles`) to get a list of files output by a job run through Piezo.
 The body of the request is used to specify the spark application.
 The body is formatted in JSON and takes the following argument.
 
@@ -122,7 +122,7 @@ The response contains a dictionary, where each key is the name of a file and the
 
 ### Write Logs
 
-Use POST requests to the `writelogs` handler (`http://host-172-16-113-146.nubes.stfc.ac.uk:31924/piezo/writelogs`) to write the logs of a spark job to S3. The body of the request is used to specify the spark application. The body is formatted in JSON and takes the following argument.
+Use POST requests to the `writelogs` handler (`http://host-172-16-113-146.nubes.stfc.ac.uk:31856/piezo/writelogs`) to write the logs of a spark job to S3. The body of the request is used to specify the spark application. The body is formatted in JSON and takes the following argument.
 
 * `job_name` - The name of the spark application you are writing the logs for
 
@@ -130,4 +130,4 @@ Use POST requests to the `writelogs` handler (`http://host-172-16-113-146.nubes.
 
 ### Tidy Jobs
 
-Use POST requests to the `tidyjobs` handler (`http://host-172-16-113-146.nubes.stfc.ac.uk:31924/piezo/tidyjobs`) to write the logs of all completed and failed spark job to S3 and subsequently delete the finished and completed jobs. No body is needed for this request. By default the tidy jobs handler is called in the background every hour.
+Use POST requests to the `tidyjobs` handler (`http://host-172-16-113-146.nubes.stfc.ac.uk:31856/piezo/tidyjobs`) to write the logs of all completed and failed spark job to S3 and subsequently delete the finished and completed jobs. No body is needed for this request. By default the tidy jobs handler is called in the background every hour.
