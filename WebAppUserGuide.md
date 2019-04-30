@@ -60,10 +60,11 @@ The following arguments are optional. If unspecified then their default value wi
 |---|---|---|---|---|
 |"arguments"|An array of the arguments to be passed to the spark application (in the order to be accepted) [[SEE HERE]](#job-arguments)|N/A|N/A|N/A|
 |"driver_cores"|The number of cores requested by the spark driver pod (must be multiple of 0.1)|"0.1"|"1"|"0.1"|
-|"driver_core_limit"|The maximum number of core the driver pod can use (must be multiple of 0.1)|"0.2"|"1.2"|"0.2"|
+|"driver_core_limit"|The maximum number of core the driver pod can use (must be multiple of 0.1)|"1"|"3"|"1"|
 |"driver_memory"|The memory available to the spark driver pod (megabytes)|"512m"|"2048m"|"512m"|
 |"executors"|The number of executors to be used by the spark job|"1"|"10"|"1"|
 |"executor_cores"|The number of cores requested by each of the spark executor pods (must be multiple of 1)|"1"|"4"|"1"|
+|"executor_core_limit"|The maximum number of cores an executor pod can use (must be multiple of 0.1)|"4"|"8"|"4"|
 |"executor_memory"|The memory available to each of the spark executor pods (megabytes)|"512m"|"4096m"|"512m"|
 |"label"|A label to tag the spark job with. This can be used for filtering spark jobs later. A label can consist of lower and upper case letter (`a`-`z`, `A`-`Z`) as well as numbers (`0`-`9`) and dashes (`-`). The label can't start or end with a dash and is restricted to 63 characters.|N/A|N/A|N/A|
 
