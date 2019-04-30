@@ -18,9 +18,9 @@ helm install stable/nginx-ingress  --set controller.priorityClassName=piezo-esse
 Once installed check the port on which ingress is exposed on a note this down. (I will refer to this as {ingress port}). The easiest way to do this is to run `kubectl get svc` and find the ingress controller. This should look something like this:
 ```
 NAME                                          TYPE           CLUSTER-IP       EXTERNAL-IP   PORT(S)                      AGE
-musty-termite-nginx-ingress-controller        LoadBalancer   10.97.38.235     <pending>     80:31924/TCP,443:30635/TCP   10s
+musty-termite-nginx-ingress-controller        LoadBalancer   10.97.38.235     <pending>     80:31856/TCP,443:30635/TCP   10s
 ```
-Note the ports section. Here the port where ingress will be accessible via http is `31924` and via https it's `30635`.
+Note the ports section. Here the port where ingress will be accessible via http is `31856` and via https it's `30635`.
 
 **If you are using a Kubernetes cluster of VMs within your local machine you will need to add the following line to your local machines host file (/etc/host on linux or C:\Windows\System32\drivers\etc\hosts on windows):
 ```
@@ -170,7 +170,7 @@ This process can be reversed by running `kubectl delete ingress grafana-ingress`
 
 Alternative methods of exposing Grafana are to run `kubectl port-forward piezo-monitor-grafana-{unique id} 3000`. This is where Grafana is internally exposed and at this point Grafana will be accessible at `http://{kubernetes master url}:3000`. Again this process require `kubectl` access to the Kubernetes cluster and will only provide access to Grafana on the machine from which it is run.
 
-The best way to expose Grafana to the users would be to associate a new host name with the IP address of the Kubernetes master. This host name could then be used instead of the Kubernetes master url when creating the above ingress rule and then Grafana would be accessible to users on `http://{new host name}:31924/`.
+The best way to expose Grafana to the users would be to associate a new host name with the IP address of the Kubernetes master. This host name could then be used instead of the Kubernetes master url when creating the above ingress rule and then Grafana would be accessible to users on `http://{new host name}:31856/`.
 
 In any scenario where the instance of Grafana installed with the Spark operator is used, an initial log in will be needed using the credentials: `username: admin, password: prom-operator`.
 
