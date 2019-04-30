@@ -3,7 +3,7 @@
 The Ingress controller controls external access to pods in the Kubernetes cluster. Is it downloaded and installed via Helm, and is installed as a pod on the Kubernetes cluster.
 
 ```
-helm install stable/nginx-ingress --set controller.service.nodePorts.http=31924 --set controller.priorityClassName=piezo-essential --set defaultBackend.priorityClassName=piezo-essential
+helm install stable/nginx-ingress --set controller.service.nodePorts.http=31856 --set controller.priorityClassName=piezo-essential --set defaultBackend.priorityClassName=piezo-essential
 ```
 **Note this requires the `piezo-essential` priority class to be present on the cluster. ([see here](https://github.com/ukaea/piezo/wiki/SettingUpAKubernetesCluster))**
 
