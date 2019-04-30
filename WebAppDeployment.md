@@ -160,5 +160,5 @@ Note that problems with the Harbor instance may cause this step to fail: see [Ha
 
 
 #### Ensure Piezo is running
-To check the web app is running send a get request to `http://host-172-16-113-146.nubes.stfc.ac.uk:31924/piezo/` which should return `{"status": "success", "data": {"running": "true"}}`
+To check the web app is running send a get request to `http://host-172-16-113-146.nubes.stfc.ac.uk:31856/piezo/` which should return `{"status": "success", "data": {"running": "true"}}`
 **Note the port is set when ingress is installed and won't necessarily be the same. Also the URL here will be the URL of the kubernetes master node**
