@@ -133,4 +133,4 @@ Use POST requests to the `writelogs` handler (`http://host-172-16-113-146.nubes.
 
 ### Tidy Jobs
 
-Use POST requests to the `tidyjobs` handler (`http://host-172-16-113-146.nubes.stfc.ac.uk:31856/piezo/tidyjobs`) to write the logs of all completed and failed spark job to S3 and subsequently delete the finished and completed jobs. No body is needed for this request. By default the tidy jobs handler is called in the background every hour.
+Use POST requests to the `tidyjobs` handler (`http://host-172-16-113-146.nubes.stfc.ac.uk:31856/piezo/tidyjobs`) to write the logs of all completed and failed spark job to S3 and subsequently delete the finished and completed jobs. No body is needed for this request. By default the tidy jobs handler is called in the background at a frequency defined in the configuration file.
