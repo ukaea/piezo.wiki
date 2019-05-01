@@ -80,4 +80,4 @@ For example, an often-cited performance improvement can be made by using `reduce
 
 **Input/Output Performance**
 
-Sources have indicated that performance gains can be made by read-ahead of large input files (see e.g. [this Master's thesis](http://www.diva-portal.org/smash/get/diva2:1259247/FULLTEXT01.pdf)).
+Sources have indicated that performance gains can be made by read-ahead of large input files (e.g. see [this Master's thesis](http://www.diva-portal.org/smash/get/diva2:1259247/FULLTEXT01.pdf)).
