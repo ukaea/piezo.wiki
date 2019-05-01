@@ -4,7 +4,7 @@ Running spark applications through the Piezo web app extracts a lot of the compl
 
 ### Getting started
 
-Helm is used to install all the necessary components to add monitoring to our spark application. Helm is installed as part of the process of [setting up a Kubernetes cluster](https://github.com/ukaea/piezo/wiki/SettingUpAKubernetesCluster). If for some reason it is not correctly installed follow the instructions [here](https://github.com/helm/helm) to install it.
+Helm is used to install all the necessary components to add monitoring to our spark application. Helm is installed as part of the process of [setting up a Kubernetes cluster](https://github.com/ukaea/piezo/wiki/SettingUpAKubernetesCluster). If for some reason it is not correctly installed or you have set your cluster up manually then follow the instructions [here](https://github.com/helm/helm) to install it.
 
 ### Ingress
 Ingress is needed to provide access to parts of a Kubernetes cluster from external machines. A ingress controller is deployed onto the master node and provides controlled access to a configured set of services within the cluster via routes specified when it is set up.
