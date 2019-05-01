@@ -66,7 +66,7 @@ Submission of a large number of job requests in rapid succession can result in t
 * these driver pods then request resources for executor pods
 * the driver pods sit in a `Pending` state indefinitely, and no jobs ever complete to free up resources
 
-Reducing the number of Spark UI proxy pods created ([link](https://github.com/ukaea/piezo/issues/134)) has helped ease this issue but does not resolve it completely. A [task to allocate executor-only pods](https://github.com/ukaea/piezo/issues/137) should resolve the issue, but the current development team do not have the time available to complete this.
+Reducing the number of Spark UI proxy pods created ([link](https://github.com/ukaea/piezo/issues/134)) has helped ease this issue but does not resolve it completely. A [task to allocate executor-only nodes](https://github.com/ukaea/piezo/issues/137) should resolve the issue, but the current development team do not have the time available to complete this.
 
 **System Optimisation**
 
