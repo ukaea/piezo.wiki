@@ -134,3 +134,13 @@ Use POST requests to the `writelogs` handler (`http://host-172-16-113-146.nubes.
 ### Tidy Jobs
 
 Use POST requests to the `tidyjobs` handler (`http://host-172-16-113-146.nubes.stfc.ac.uk:31856/piezo/tidyjobs`) to write the logs of all completed and failed spark job to S3 and subsequently delete the finished and completed jobs. No body is needed for this request. By default the tidy jobs handler is called in the background at a frequency defined in the configuration file.
+
+------------
+## Notes on using the Piezo web app
+
+* Users can submit as many copies of their job as they would like. Each is given a UID tag that is appended to its name so that it is unique on the system. Outputs from the file are saved into a directory in the designated S3 storage where the directory shares it's name with the job including the UID tag.
+* If a job fails it's logs will be saved to S3. These can be retrieved either directly or using the `outputfiles` handler.
+* Jobs will be tidied off the cluster within a few seconds of finishing. No job will be deleted by the web app until it is finished and has had it's logs and outputs written to S3
+* Trying to submit jobs which use parameters exceeding those used in the validations rules will not be processed and will return an error with the reason for failure 
+* The piezo web app does not currently support running spark jobs that require use of a mounted volume, additional configmap or kubernetes secrets. These are extensions that could be built into the web app in the future by building on the manifest populator. Note to successfully submit a job asking for use of these resources they would first need to be on the cluster. The web app could be extended to create the resources and then submit the job. 
+* At present the Piezo web app runs python 2 and 3 spark jobs and Scala jobs (Scala jobs should work but are untested). Spark also supports running  R and Java jobs. Implementation of these should be straightforward if required in the future.  
