@@ -67,6 +67,7 @@ The following arguments are optional. If unspecified then their default value wi
 |"executor_core_limit"|The maximum number of cores an executor pod can use (must be multiple of 0.1)|"4"|"8"|"4"|
 |"executor_memory"|The memory available to each of the spark executor pods (megabytes)|"512m"|"4096m"|"512m"|
 |"label"|A label to tag the spark job with. This can be used for filtering spark jobs later. A label can consist of lower and upper case letter (`a`-`z`, `A`-`Z`) as well as numbers (`0`-`9`) and dashes (`-`). The label can't start or end with a dash and is restricted to 63 characters.|N/A|N/A|N/A|
+|"spark_ui"|Whether or not you would like access to the spark UI while your job is running. Note this takes up resources on the Kubernetes cluster and therefore should only be run when needed. Must be either "true" or "false"|N/A|N/A|"false"|
 
 Note supplying additional arguments to those specified above will return an error as they can't be processed by the spark operator.
 
