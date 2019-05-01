@@ -88,6 +88,8 @@ Use a Get request to the `jobstatus` handler (`http://host-172-16-113-146.nubes.
 
 * `job_name` - The name of the spark application you are checking
 
+The `jobstatus` handler can also be used to find the URL for the spark UI for a job if the UI proxy exists. The URL is part of the response of a call to a handler. If the UI proxy is not running or has crashed then the URL will be returned as `Unavailable`.
+
 ------------
 
 ### Get logs for a job
