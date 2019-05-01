@@ -84,3 +84,8 @@ if __name__ == "__main__":
 ```
 
 The Web app should now be running at `http://localhost:8888/piezo/` Where the port matches that set in the configuration file. This is also a heartbeat handler for the web app which will confirm if the web app is running correctly. For full information on how to then use the web app follow the instructions in the user guide [here](https://github.com/ukaea/piezo/wiki/WebAppUserGuide).
+
+
+## Note
+
+For developing some features you may need to deploy the web app onto a development Kubernetes cluster. This provides a more realistic environment to run the web app in as it is the same as what will be used in production (most features don't require this). To deploy the web app in this way please follow the instruction on the [deployment guide wiki page](https://github.com/ukaea/piezo/wiki/WebAppDeployment#web-app-deployment-guide).
