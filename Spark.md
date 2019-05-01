@@ -8,6 +8,14 @@ The Spark Operator is downloaded and installed via Helm. It is installed as a po
 
 Upon receiving a request from the Web App, the Spark Operator copies the Spark Job Docker Image from the Harbor instance. this image is then used to create a Spark Driver pod and a number of linked Spark Executor pods.
 
+## Spark UI
+
+When a spark job is running the spark driver exposes a spark UI that gives users an interactive dashboard to monitor the status of their spark job. The spark UI provides visualisations of he different stages of the job with accompanying metrics that show how long each stage took and the resources that it used. 
+
+To expose the Spark UI for multiple jobs running simultaneously we apply a proxy for each pod so that each UI can then be exposed on a unique ingress route. The proxy uses a small amount of resources and due to this we don't expose the Spark UI by default. However, users can request the spark UI to be exposed by setting `spark_ui: true` when submitting a job. The url for the UI will then be returned to the user in the response of the request. The url can also then be returned by requesting the status of the job. 
+
+Implementation of [#138](https://github.com/ukaea/piezo/issues/138) will give users the chance to spin up the spark UI proxy after the job has already started. 
+
 ## Spark Job Docker Image
 
 Each time a spark job is submitted the spark operator will spin up a spark cluster involving a driver and a specified number of executor pods. Each of these pods is required to run a docker image containing spark. There are many options available or you can build your own but there are certain things to consider when making this choice. 
