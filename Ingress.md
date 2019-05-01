@@ -11,6 +11,7 @@ Click [here](https://kubernetes.io/docs/concepts/services-networking/ingress/) f
 
 Ingress rules are passed to the Ingress controller as a YAML file. Example files and a script for passing them can be found in `piezo/examples/ingress/`.
 
+Ingress provides a method of controlled access to a Kubernetes cluster. By default some of the services associated with the spark operator (spark UI) are exposed by default via a node port. This can be accessed directly on the port number which it is exposed on. This is assigned randomly and provides less control than ingress and so we are not giving users the information required to access them.
 
 
 ## Setting up ingress rules
